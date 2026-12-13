@@ -1,0 +1,104 @@
+// Conversa do site com as Ilhas de verdade (iframes de demo-ilha/): botões de fora, cores, avisos.
+(function () {
+  'use strict';
+  var main = document.getElementById('ilFrame');
+  var hero = document.getElementById('heroIsland');
+  var reduce = window.SITE && window.SITE.reduce;
+  function post(frame, msg) {
+    if (!frame || !frame.contentWindow) return;
+    msg.to = 'ilha-demo';
+    frame.contentWindow.postMessage(msg, '*');
+  }
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  // Só gasta (barrinhas de som) quando a ilha está na tela.
+  var vis = new Map();
+  [main, hero].forEach(function (f) {
+    if (!f) return;
+    vis.set(f, false);
+    window.whenVisible(f, function (v) { vis.set(f, v); post(f, { type: 'visible', on: v }); });
+    f.addEventListener('load', function () { post(f, { type: 'visible', on: vis.get(f) }); });
+  });
+
+  // ---------- Avisos curtinhos ("no PC, isso abre o arquivo") ----------
+  var toast = $('#ilToast'), toastT = 0;
+  function note(text) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toast.classList.remove('on'); }, 3200);
+  }
+
+  // ---------- Botões de fora ----------
+  var lastPick = 'music';
+  function markTab(key) { $$('#ilTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.open === key); }); }
+  $$('#ilTabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.open;
+      lastPick = k;
+      markTab(k);
+      if (k === 'music' || k === 'apps') {
+        post(main, { type: 'open', tab: 'media' });
+        setTimeout(function () { post(main, { type: k }); }, 60);
+      } else post(main, { type: 'open', tab: k });
+    });
+  });
+  var curCfg = {};
+  $$('#ilThemes button').forEach(function (b) {
+    b.addEventListener('click', function () { post(main, { type: 'config', patch: { theme: b.dataset.theme } }); });
+  });
+  $('#ilArt').addEventListener('change', function (e) { post(main, { type: 'config', patch: { artColors: e.target.checked } }); });
+  $('#ilGlow').addEventListener('change', function (e) { post(main, { type: 'config', patch: { fx: e.target.checked ? 'both' : 'inside' } }); });
+  $('#ilDock').addEventListener('click', function () { post(main, { type: 'config', patch: { dock: curCfg.dock === 'top' ? 'float' : 'top' } }); });
+  $('#ilDemo').addEventListener('click', function () { post(main, { type: 'demo' }); });
+
+  function paintCfg(c) {
+    curCfg = c;
+    $$('#ilThemes button').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === (c.theme || 'blue')); });
+    $('#ilArt').checked = c.artColors !== false;
+    $('#ilGlow').checked = c.fx === 'both';
+    $('#ilDock span').textContent = c.dock === 'top' ? 'Soltar do topo' : 'Grudar no topo';
+  }
+
+  window.addEventListener('message', function (e) {
+    var m = e.data || {};
+    if (m.from !== 'ilha-demo') return;
+    var fromMain = main && e.source === main.contentWindow;
+    if (!fromMain) return; // a do topo só enfeita
+    if (m.type === 'config') paintCfg(m.cfg);
+    if (m.type === 'note') note(m.text);
+    if (m.type === 'settings') note('No PC, isso abre as configurações da Ilha: tamanho, posição, cores e mais.');
+    if (m.type === 'state') {
+      if (m.mode === 'expanded') markTab(m.tab === 'media' ? (lastPick === 'apps' ? 'apps' : 'music') : m.tab);
+    }
+    if (m.type === 'ready') post(main, { type: 'visible', on: vis.get(main) });
+  });
+
+  // No celular não existe "tirar o mouse": um toque fora da ilha fecha o cartão.
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    if (e.target === main) return;
+    post(main, { type: 'collapse' });
+  });
+
+  // ---------- Mostra que está viva ----------
+  // Na seção da Ilha: abre a música uma vez quando aparece na tela.
+  var shown = false;
+  if (main) window.whenVisible(main, function (v) {
+    if (!v || shown || reduce) return;
+    shown = true;
+    setTimeout(function () { post(main, { type: 'open', tab: 'media', hold: 4200 }); }, 1800);
+  });
+  // No topo: abre e fecha de tempos em tempos.
+  if (hero && !reduce) {
+    var heroHover = false;
+    hero.addEventListener('mouseenter', function () { heroHover = true; });
+    hero.addEventListener('mouseleave', function () { heroHover = false; });
+    setInterval(function () {
+      if (!vis.get(hero) || heroHover || document.hidden) return;
+      post(hero, { type: 'open', tab: 'media', hold: 3600 });
+    }, 8000);
+  }
+})();

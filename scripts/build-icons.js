@@ -14,6 +14,7 @@ const WANT = {
   shield: 'shield-check-linear',
   home: 'home-smile-linear',
   explore: 'compass-linear',
+  chat: 'chat-round-dots-linear',
   apps: 'widget-5-linear',
   rocket: 'rocket-2-linear',
   trash: 'trash-bin-trash-linear',

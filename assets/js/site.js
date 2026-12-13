@@ -52,6 +52,8 @@
   function layoutFits() {
     fits.forEach(function (f) {
       var w = +f.dataset.w, h = +f.dataset.h;
+      // Algumas telas têm um tamanho próprio para celular (mais estreito, para a ilha ficar grande).
+      if (f.dataset.wm && f.parentElement.clientWidth < 640) { w = +f.dataset.wm; h = +f.dataset.hm; }
       var scroller = f.parentElement.classList.contains('fit-scroll') ? f.parentElement : null;
       var avail = f.clientWidth;
       if (scroller) {
@@ -82,11 +84,7 @@
     new IntersectionObserver(function (entries) { entries.forEach(function (en) { cb(en.isIntersecting); }); }, { threshold: 0.15 }).observe(el);
   };
 
-  // ---------- Topo: ilha abre e fecha sozinha, relógio da barra ----------
-  var hIsland = $('#hIsland');
-  var heroOn = true;
-  window.whenVisible($('#heroScreen'), function (v) { heroOn = v; });
-  if (!reduce) setInterval(function () { if (heroOn && !document.hidden) hIsland.classList.toggle('open'); }, 3200);
+  // ---------- Relógio da barra ----------
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tickClock() {
     var d = new Date();

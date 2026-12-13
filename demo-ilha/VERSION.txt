@@ -1,0 +1,1 @@
+Ilha 1.1.6 (copiada de ilha/renderer por scripts/sync-ilha.js)

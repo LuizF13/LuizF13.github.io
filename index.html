@@ -84,18 +84,8 @@
         <div class="fit" data-w="1120" data-h="640" id="heroFit">
           <div class="screen hero-screen" id="heroScreen">
             <div class="wall"></div>
-            <!-- Ilha -->
-            <div class="h-island" id="hIsland">
-              <div class="h-isl-compact">
-                <span class="cover c1"></span>
-                <span class="eq"><i></i><i></i><i></i><i></i></span>
-              </div>
-              <div class="h-isl-open">
-                <span class="cover c1 big"></span>
-                <div class="h-isl-meta"><strong>Maré Alta</strong><span>Lua Serena</span><div class="h-bar"><span></span></div></div>
-                <div class="h-isl-ctl"><i data-icon="prev"></i><i data-icon="pause"></i><i data-icon="next"></i></div>
-              </div>
-            </div>
+            <!-- Ilha (a de verdade, grudada no topo) -->
+            <iframe class="h-frame" id="heroIsland" src="demo-ilha/island.html?hero" title="Ilha dinâmica (demonstração)" tabindex="-1"></iframe>
             <!-- Leve -->
             <div class="h-win">
               <div class="h-side">
@@ -303,142 +293,73 @@
     </section>
 
     <!-- ===================== Ilha ===================== -->
+    <!-- A ilha abaixo é o código DE VERDADE da Ilha (pasta demo-ilha, copiada por scripts/sync-ilha.js),
+         com dados de mentira no lugar do Windows (demo-ilha/mock.js). Nada toca som. -->
     <section class="app-sec alt" id="ilha" style="--c1: #5eead4; --c2: #0e7490">
-      <div class="wrap app-grid rev">
-        <div class="app-copy">
-          <div class="app-id reveal">
-            <span class="orb"><span class="ai-loader" aria-hidden="true"><span class="ai-loader-box"></span></span><img src="assets/img/ilha.png" alt="" width="56" height="56" /></span>
-            <div><span class="eyebrow">02 · Ilha dinâmica</span><h2>Ilha</h2></div>
-          </div>
-          <p class="app-lead reveal" style="--d: 1">Uma pílula preta no topo da tela, no estilo do iPhone. Ela cresce para mostrar a música, o timer, as notas e os arquivos, e volta a ficar pequenininha quando você não precisa.</p>
-          <ul class="feats reveal" style="--d: 2">
-            <li><i data-icon="music"></i><div><strong>Música com capa e controles</strong><span>Spotify, YouTube e outros players do Windows.</span></div></li>
-            <li><i data-icon="volume"></i><div><strong>Som de qualquer app</strong><span>Barrinhas que seguem o volume de cada programa.</span></div></li>
-            <li><i data-icon="hourglass"></i><div><strong>Timer, cronômetro e notas</strong><span>O tempo aparece na pílula enquanto conta.</span></div></li>
-            <li><i data-icon="shelf"></i><div><strong>Prateleira de arquivos</strong><span>Arraste arquivos para a ilha e leve para onde quiser.</span></div></li>
-            <li><i data-icon="qr"></i><div><strong>Envio pelo Wi‑Fi</strong><span>Leia o QR com o celular e mande arquivos nos dois sentidos.</span></div></li>
-            <li><i data-icon="drop"></i><div><strong>Contorno colorido e efeito de água</strong><span>Temas de cor, cores da capa e uma ponte de água ao grudar no topo.</span></div></li>
-            <li><i data-icon="monitor"></i><div><strong>Não fica por cima dos apps</strong><span>Reserva o espaço do topo e some em tela cheia.</span></div></li>
-          </ul>
-          <div class="dl reveal" style="--d: 3" data-app="ilha">
-            <a class="btn primary lg" data-dl href="https://github.com/LuizF13/ilha/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar a Ilha</span></a>
-            <a class="btn ghost lg" href="https://github.com/LuizF13/ilha" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a>
-            <p class="dl-meta" data-dl-meta>Windows 11 · grátis</p>
-          </div>
+      <div class="wrap app-head">
+        <div class="app-id reveal center">
+          <span class="orb"><span class="ai-loader" aria-hidden="true"><span class="ai-loader-box"></span></span><img src="assets/img/ilha.png" alt="" width="56" height="56" /></span>
+          <div><span class="eyebrow">02 · Ilha dinâmica</span><h2>Ilha</h2></div>
         </div>
-
-        <!-- Ilha funcionando (demonstração) -->
-        <div class="app-demo reveal" style="--d: 1">
-          <div class="fit" data-w="620" data-h="360">
+        <p class="app-lead center reveal" style="--d: 1">Uma pílula preta no topo da tela, no estilo do iPhone. Mostra a música e os apps que estão fazendo som, timer, cronômetro, arquivos, envio para o celular, notas e o sistema. <strong>Esta aqui embaixo é a Ilha de verdade</strong>: passe o mouse, clique, arraste.</p>
+      </div>
+      <div class="wrap">
+        <div class="app-demo wide reveal" style="--d: 1">
+          <div class="fit" data-w="1040" data-h="440" data-wm="540" data-hm="470">
             <div class="screen il-screen" id="ilScreen">
               <div class="wall"></div>
-              <div class="il-ghost-win" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><span></span><span></span><span></span></div>
-              <svg class="liquid" viewBox="0 0 620 360" aria-hidden="true"><path id="ilNeck" d="" /></svg>
-              <div class="il-wrap" id="ilWrap">
-                <div class="island fx" id="island" data-mode="compact" role="img" aria-label="Ilha dinâmica de exemplo">
-                  <span class="contour" aria-hidden="true"></span>
-                  <span class="frost" aria-hidden="true"></span>
-
-                  <!-- Pequena -->
-                  <div class="pane p-compact">
-                    <div class="pc-music"><span class="cover" data-cover></span><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>
-                    <div class="pc-timer"><i data-icon="hourglass"></i><b data-timer>04:59</b></div>
-                  </div>
-
-                  <!-- Música -->
-                  <div class="pane p-music">
-                    <div class="pm-top">
-                      <span class="cover big" data-cover></span>
-                      <div class="pm-meta"><strong data-song>Maré Alta</strong><span data-artist>Lua Serena</span><small><i data-icon="music"></i>Spotify</small></div>
-                      <span class="eq big"><i></i><i></i><i></i><i></i><i></i></span>
-                    </div>
-                    <div class="pm-prog"><span data-pos>1:12</span><div class="bar"><span data-bar></span></div><span data-len>3:24</span></div>
-                    <div class="pm-ctl">
-                      <button data-act="prev" aria-label="Anterior"><i data-icon="prev"></i></button>
-                      <button data-act="back" class="txt" aria-label="Voltar 10 segundos">-10</button>
-                      <button data-act="play" class="play" aria-label="Tocar ou pausar"><i data-icon="pause"></i></button>
-                      <button data-act="fwd" class="txt" aria-label="Avançar 10 segundos">+10</button>
-                      <button data-act="next" aria-label="Próxima"><i data-icon="next"></i></button>
-                    </div>
-                  </div>
-
-                  <!-- Som de um app -->
-                  <div class="pane p-sound">
-                    <span class="app-ic"><i data-icon="users"></i></span>
-                    <div class="ps-meta"><strong>Chat de voz</strong><span>Fazendo som agora</span><div class="ps-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                    <button class="chip-btn" aria-label="Silenciar"><i data-icon="volume"></i></button>
-                  </div>
-
-                  <!-- Timer -->
-                  <div class="pane p-timer">
-                    <svg viewBox="0 0 60 60" class="t-ring"><circle cx="30" cy="30" r="26" /><circle cx="30" cy="30" r="26" class="val" data-tring /></svg>
-                    <div class="pt-main"><span>Timer</span><b data-timer>04:59</b></div>
-                    <div class="pt-btns"><button class="chip-btn"><i data-icon="pause"></i></button><button class="chip-btn"><i data-icon="close"></i></button></div>
-                  </div>
-
-                  <!-- Cronômetro -->
-                  <div class="pane p-stop">
-                    <div class="pt-main"><span>Cronômetro</span><b data-stop>00:00,0</b></div>
-                    <div class="laps" data-laps></div>
-                    <div class="pt-btns"><button class="chip-btn txt">Volta</button><button class="chip-btn"><i data-icon="pause"></i></button></div>
-                  </div>
-
-                  <!-- Notas -->
-                  <div class="pane p-notes">
-                    <div class="pn-head"><i data-icon="notes"></i>Notas</div>
-                    <p class="pn-text"><span data-notes></span><i class="caret"></i></p>
-                  </div>
-
-                  <!-- Prateleira -->
-                  <div class="pane p-shelf">
-                    <div class="pn-head"><i data-icon="shelf"></i>Prateleira<span class="muted-s">3 arquivos</span></div>
-                    <div class="files">
-                      <span class="file img1"><em>praia.jpg</em></span>
-                      <span class="file doc"><i data-icon="doc"></i><em>trabalho.pdf</em></span>
-                      <span class="file img2"><em>print.png</em></span>
-                      <span class="file add"><i data-icon="upload"></i><em>Solte aqui</em></span>
-                    </div>
-                  </div>
-
-                  <!-- Wi-Fi -->
-                  <div class="pane p-wifi">
-                    <canvas class="qr" width="25" height="25" id="ilQr" aria-hidden="true"></canvas>
-                    <div class="pw-meta">
-                      <strong>Celular</strong>
-                      <span>Leia o QR com a câmera do celular. Nada passa pela internet.</span>
-                      <div class="phone-status"><i></i>Celular conectado</div>
-                      <button class="chip-btn txt wide"><i data-icon="send"></i>Mandar para o celular</button>
-                    </div>
-                  </div>
-                </div>
+              <div class="il-desk" aria-hidden="true">
+                <div class="il-win w1"><div class="lights"><i></i><i></i><i></i></div><span></span><span></span><span></span><span></span></div>
+                <div class="il-win w2"><div class="lights"><i></i><i></i><i></i></div><span></span><span></span><span></span></div>
               </div>
+              <iframe class="il-frame" id="ilFrame" src="demo-ilha/island.html" title="Ilha dinâmica funcionando (demonstração com dados de exemplo)" loading="lazy"></iframe>
+              <div class="il-toast" id="ilToast" role="status"></div>
             </div>
           </div>
           <div class="il-controls">
-            <div class="seg scroll" id="ilModes" role="tablist" aria-label="Escolha o que a ilha mostra">
-              <button data-mode="music" class="on"><i data-icon="music"></i>Música</button>
-              <button data-mode="sound"><i data-icon="volume"></i>Som</button>
-              <button data-mode="timer"><i data-icon="hourglass"></i>Timer</button>
-              <button data-mode="stop"><i data-icon="stopwatch"></i>Cronômetro</button>
-              <button data-mode="notes"><i data-icon="notes"></i>Notas</button>
-              <button data-mode="shelf"><i data-icon="shelf"></i>Prateleira</button>
-              <button data-mode="wifi"><i data-icon="qr"></i>Wi‑Fi</button>
+            <div class="seg scroll" id="ilTabs" role="tablist" aria-label="Abrir uma função da ilha">
+              <button data-open="music" class="on"><i data-icon="music"></i>Música</button>
+              <button data-open="apps"><i data-icon="volume"></i>Apps</button>
+              <button data-open="timer"><i data-icon="hourglass"></i>Timer</button>
+              <button data-open="stopwatch"><i data-icon="stopwatch"></i>Cronômetro</button>
+              <button data-open="shelf"><i data-icon="shelf"></i>Prateleira</button>
+              <button data-open="share"><i data-icon="send"></i>Enviar</button>
+              <button data-open="notes"><i data-icon="notes"></i>Notas</button>
+              <button data-open="system"><i data-icon="cpu"></i>Sistema</button>
             </div>
             <div class="il-row">
-              <div class="swatches" id="ilThemes" aria-label="Cor do contorno">
-                <button data-theme="turquesa" class="on" title="Turquesa" style="--a: #5eead4; --b: #0e7490"></button>
-                <button data-theme="roxo" title="Roxo" style="--a: #e9d5ff; --b: #7e22ce"></button>
-                <button data-theme="verde" title="Verde" style="--a: #bbf7d0; --b: #15803d"></button>
-                <button data-theme="laranja" title="Laranja" style="--a: #ffbf48; --b: #be4a1d"></button>
-                <button data-theme="rosa" title="Rosa" style="--a: #fbcfe8; --b: #be185d"></button>
-                <button data-theme="branco" title="Branco" style="--a: #fafafa; --b: #737373"></button>
-                <button data-theme="arco" title="Arco-íris" class="rainbow"></button>
-                <button data-theme="capa" title="Cores da capa da música" class="cover-sw"><span>Capa</span></button>
+              <div class="swatches" id="ilThemes" aria-label="Cor da ilha">
+                <button data-theme="blue" class="on" title="Azul" style="--a: #3b82f6; --b: #22d3ee"></button>
+                <button data-theme="purple" title="Roxo" style="--a: #a855f7; --b: #ec4899"></button>
+                <button data-theme="green" title="Verde" style="--a: #22c55e; --b: #a3e635"></button>
+                <button data-theme="orange" title="Laranja" style="--a: #f97316; --b: #facc15"></button>
+                <button data-theme="pink" title="Rosa" style="--a: #ec4899; --b: #f43f5e"></button>
+                <button data-theme="mono" title="Branco" style="--a: #fafafa; --b: #a3a3a3"></button>
+                <button data-theme="rainbow" title="Arco-íris" class="rainbow"></button>
               </div>
-              <button class="btn ghost sm" id="ilWater"><i data-icon="drop"></i>Ver o efeito de água</button>
+              <label class="tog"><input type="checkbox" id="ilArt" checked /><span></span>Cores da capa</label>
+              <label class="tog"><input type="checkbox" id="ilGlow" /><span></span>Brilho por fora</label>
+            </div>
+            <div class="il-row">
+              <button class="btn ghost sm" id="ilDock"><i data-icon="drop"></i><span>Grudar no topo</span></button>
+              <button class="btn ghost sm" id="ilDemo"><i data-icon="magic"></i>Ver demonstração</button>
             </div>
           </div>
-          <p class="demo-hint"><i data-icon="magic"></i>Arraste a ilha para baixo e solte: perto do topo ela gruda com uma ponte de água.</p>
+          <p class="demo-hint"><i data-icon="magic"></i><span class="for-mouse">Passe o mouse para abrir. Arraste a ilha para os lados ou para o topo: perto da borda nasce uma ponte de água que puxa e gruda. Pode até soltar um arquivo seu nela (nada sai do seu PC).</span><span class="for-touch">Toque para abrir e arraste a ilha: perto do topo ela gruda com uma ponte de água. Tudo aqui são dados de exemplo e nada toca som.</span></p>
+        </div>
+
+        <ul class="feats grid3 reveal" style="--d: 1">
+          <li><i data-icon="music"></i><div><strong>Música com capa e controles</strong><span>Spotify, YouTube e outros players. Voltar, -10 s, tocar, +10 s e próxima.</span></div></li>
+          <li><i data-icon="volume"></i><div><strong>Som de qualquer app</strong><span>Discord, Claude, jogos: onda de barrinhas, silenciar só aquele app e abrir.</span></div></li>
+          <li><i data-icon="hourglass"></i><div><strong>Timer e cronômetro</strong><span>Digite o tempo (5, 1:30, 25m). O tempo aparece na pílula enquanto conta.</span></div></li>
+          <li><i data-icon="shelf"></i><div><strong>Prateleira de arquivos</strong><span>Arraste arquivos para a ilha. Abrir, pasta, copiar caminho, .zip e mais.</span></div></li>
+          <li><i data-icon="qr"></i><div><strong>Envio pelo Wi‑Fi</strong><span>QR para o celular, nos dois sentidos, e envio para outras Ilhas por perto.</span></div></li>
+          <li><i data-icon="drop"></i><div><strong>Cores e efeito de água</strong><span>Temas, cores da capa, contorno que segue o formato e ponte de água no topo.</span></div></li>
+        </ul>
+        <div class="dl center reveal" style="--d: 2" data-app="ilha">
+          <a class="btn primary lg" data-dl href="https://github.com/LuizF13/ilha/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar a Ilha</span></a>
+          <a class="btn ghost lg" href="https://github.com/LuizF13/ilha" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a>
+          <p class="dl-meta" data-dl-meta>Windows 11 · grátis</p>
         </div>
       </div>
     </section>
@@ -618,7 +539,29 @@
             <a class="dl-gh" href="https://github.com/LuizF13/barra/releases" target="_blank" rel="noopener">Todas as versões</a>
           </div>
         </div>
-        <p class="smartscreen reveal"><i data-icon="shield"></i><span>Na primeira vez, o Windows pode mostrar o aviso “O Windows protegeu o computador”, porque os apps são novos. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</span></p>
+        <ol class="steps reveal">
+          <li><b>1</b><div><strong>Baixe</strong><span>Clique em “Baixar” no app que você quer. O instalador vem direto do GitHub.</span></div></li>
+          <li><b>2</b><div><strong>Instale</strong><span>Abra o arquivo baixado. Se aparecer “O Windows protegeu o computador”, clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>.</span></div></li>
+          <li><b>3</b><div><strong>Pronto</strong><span>O app fica no menu Iniciar. Quando sair versão nova, ele avisa e atualiza.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== Perguntas ===================== -->
+    <section class="faq-sec" id="perguntas">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow"><i data-icon="chat"></i>Perguntas</span>
+          <h2>Dúvidas comuns</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>É grátis mesmo?<i data-icon="down"></i></summary><p>Sim. Os três apps são grátis, sem anúncios e sem coleta de dados. O código de todos está aberto no GitHub, com licença MIT.</p></details>
+          <details><summary>Funciona em qual Windows?<i data-icon="down"></i></summary><p>Os apps são feitos e testados no Windows 11.</p></details>
+          <details><summary>Preciso do Leve para usar a Ilha ou a Barra?<i data-icon="down"></i></summary><p>Não. Cada app tem o seu instalador. Mas, com o Leve, dá para instalar a Ilha e a Barra pela loja dele com um clique.</p></details>
+          <details><summary>A Barra apaga a barra de tarefas do Windows?<i data-icon="down"></i></summary><p>Não. Ela só esconde a barra do Windows enquanto está ligada. Ao fechar, travar ou desinstalar a Barra, a do Windows volta sozinha, em menos de 1 segundo.</p></details>
+          <details><summary>A Ilha manda meus arquivos para a internet?<i data-icon="down"></i></summary><p>Não. A prateleira guarda só um atalho para o arquivo. O envio para o celular ou para outra Ilha vai direto pela rede Wi‑Fi da sua casa, sem passar pela internet.</p></details>
+          <details><summary>Como desinstalar?<i data-icon="down"></i></summary><p>Como qualquer programa: em Configurações do Windows → Apps, ou pela página “Desinstalar” do Leve.</p></details>
+        </div>
       </div>
     </section>
   </main>
@@ -644,6 +587,7 @@
         <a href="#ilha">Ilha</a>
         <a href="#barra">Barra</a>
         <a href="#baixar">Baixar</a>
+        <a href="#perguntas">Perguntas</a>
       </div>
       <div class="foot-col">
         <strong>GitHub</strong>
@@ -669,7 +613,7 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/leve-demo.js"></script>
-  <script src="assets/js/ilha-demo.js"></script>
+  <script src="assets/js/ilha-site.js"></script>
   <script src="assets/js/glass.js"></script>
   <script src="assets/js/barra-demo.js"></script>
 </body>

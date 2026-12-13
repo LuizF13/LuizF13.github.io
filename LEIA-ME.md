@@ -17,6 +17,10 @@ Depois abra http://localhost:5173 no navegador.
 - `assets/js/config.js`: **prévia de lançamento** (contagem regressiva) e os repositórios dos apps.
 - `assets/js/site.js`: menu, versões mais novas (API do GitHub) e a contagem.
 - `assets/js/leve-demo.js`, `ilha-demo.js`, `barra-demo.js`, `glass.js`: as demonstrações animadas.
+- `demo-ilha/`: a **Ilha de verdade** (os arquivos `island.*`, `players.js` e `icons.js` são cópias de `../ilha/renderer`).
+  O `mock.js` troca o Windows por dados de exemplo (Spotify, Discord, Claude, arquivos, QR) e não toca som nenhum.
+  Quando sair versão nova da Ilha, rode `node scripts/sync-ilha.js` para copiar de novo.
+- `assets/js/ilha-site.js`: os botões do site que mexem na Ilha (abas, cores, grudar, demonstração).
 - `assets/img/`: ícones dos apps (copiados de `build/icon.png` de cada app) e o papel de parede das telas.
 
 ## Baixar sempre a versão mais nova

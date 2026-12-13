@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+  <title>Ilha (demonstração)</title>
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <svg class="liquid" aria-hidden="true"><path id="neck" d=""/></svg>
+  <!-- Abertura: AI Loader.
+       From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/young-walrus-64
+       MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
+       Adaptado: classes com prefixo "ilha-loader", máscara com id próprio e cores do tema da Ilha. -->
+  <svg class="loader-defs" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <mask id="ilhaLoaderClip">
+          <polygon points="0,0 100,0 100,100 0,100" fill="black"></polygon>
+          <polygon points="25,25 75,25 50,75" fill="white"></polygon>
+          <polygon points="50,25 75,75 25,75" fill="white"></polygon>
+          <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+          <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+          <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+          <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+        </mask>
+      </defs>
+  </svg>
+  <div class="ilha-loader" id="boot" aria-hidden="true"><div class="ilha-loader-box"></div></div>
+  <div id="wrap" class="wrap" data-hpos="center">
+  <!-- "Ombros" côncavos: aparecem quando a ilha gruda no topo, como uma gota presa na borda -->
+  <span class="aura" aria-hidden="true"></span>
+  <!-- Contorno: um traço único em volta do formato exato da ilha (com as curvinhas quando grudada),
+       mais uma borda fosca (o mesmo traço, largo e desfocado) por baixo. Desenhado pelo código. -->
+  <svg class="contour" id="contour" aria-hidden="true">
+    <defs>
+      <linearGradient id="contourGrad" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" class="c1"/><stop offset="0.5" class="c2"/><stop offset="1" class="c1"/>
+        <animateTransform attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="6s" repeatCount="indefinite"/>
+      </linearGradient>
+    </defs>
+    <path class="frost" id="contourFrost" d=""/>
+    <path class="line" id="contourLine" d=""/>
+  </svg>
+  <span class="shoulder l"></span><span class="shoulder r"></span>
+  <div id="island" class="island" data-mode="compact">
+    <!-- Recolhida: a pílula -->
+    <div class="compact" id="compact">
+      <div class="c-left" id="cLeft"></div>
+      <div class="c-center" id="cCenter"></div>
+      <div class="c-right" id="cRight"></div>
+    </div>
+
+    <!-- Expandida: o cartão -->
+    <div class="expanded" id="expanded">
+      <header class="x-head">
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="media" title="Música"><i data-icon="music"></i></button>
+          <button class="tab" data-tab="timer" title="Timer"><i data-icon="timer"></i></button>
+          <button class="tab" data-tab="stopwatch" title="Cronômetro"><i data-icon="stopwatch"></i></button>
+          <button class="tab" data-tab="shelf" title="Prateleira de arquivos"><i data-icon="shelf"></i><span class="tab-badge hidden" id="shelfBadge"></span></button>
+          <button class="tab" data-tab="share" title="Enviar arquivos pelo Wi-Fi"><i data-icon="share"></i></button>
+          <button class="tab" data-tab="notes" title="Notas rápidas"><i data-icon="notes"></i></button>
+          <button class="tab" data-tab="system" title="Sistema"><i data-icon="cpu"></i></button>
+        </nav>
+        <div class="head-right">
+          <div class="players hidden" id="players"></div>
+          <button class="icon-btn" id="dockBtn" title="Grudar no topo"><i data-icon="magnet"></i></button>
+          <button class="icon-btn" id="openSettings" title="Configurações"><i data-icon="settings"></i></button>
+        </div>
+      </header>
+
+      <!-- Música -->
+      <section class="pane" data-pane="media">
+        <div class="m-empty hidden" id="mEmpty">
+          <i data-icon="music"></i>
+          <div>
+            <strong>Nada tocando agora</strong>
+            <span>Toque algo no Spotify, YouTube ou outro player e ele aparece aqui.</span>
+          </div>
+        </div>
+        <div class="m-audio hidden" id="mAudio">
+          <div class="m-top">
+            <div class="m-art app" id="aIcon"></div>
+            <div class="m-text">
+              <div class="m-title mq" id="aName"></div>
+              <div class="m-artist a-state" id="aState">Fazendo som agora</div>
+            </div>
+            <button class="icon-btn m-open" id="aOpen" title="Abrir o app"><i data-icon="open"></i></button>
+          </div>
+          <div class="meter" id="aMeter"></div>
+          <div class="m-controls a-controls"><button class="pill-btn" id="aMute"></button><button class="pill-btn" id="aOpen2"><i data-icon="open"></i>Abrir</button></div>
+        </div>
+        <div class="m-full" id="mFull">
+          <div class="m-top">
+            <div class="m-art" id="mArt"><i data-icon="music"></i></div>
+            <div class="m-text">
+              <div class="m-title mq" id="mTitle"></div>
+              <div class="m-artist mq" id="mArtist"></div>
+              <div class="m-source" id="mSource"></div>
+            </div>
+            <button class="icon-btn m-open" id="mOpen" title="Abrir o player (para curtir ou salvar a música lá)"><i data-icon="open"></i></button>
+          </div>
+          <div class="m-progress" id="mProgress">
+            <span class="t" id="mPos">0:00</span>
+            <div class="bar" id="mBar"><div class="fill" id="mFill"></div><div class="knob" id="mKnob"></div></div>
+            <span class="t" id="mDur">0:00</span>
+          </div>
+          <div class="m-controls">
+            <button class="ctl" id="cPrev" title="Faixa anterior"><i data-icon="prev"></i></button>
+            <button class="ctl" id="cBack" title="Voltar 10 segundos"><i data-icon="back10"></i></button>
+            <button class="ctl main" id="cPlay" title="Tocar / pausar"><i data-icon="play"></i></button>
+            <button class="ctl" id="cFwd" title="Avançar 10 segundos"><i data-icon="fwd10"></i></button>
+            <button class="ctl" id="cNext" title="Próxima faixa"><i data-icon="next"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timer -->
+      <section class="pane hidden" data-pane="timer">
+        <div class="big-time editable" id="tDisplay" title="Clique para digitar o tempo">05:00</div>
+        <input class="big-time time-input hidden" id="tInput" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" placeholder="mm:ss">
+        <div class="t-bar hidden" id="tBarWrap"><div class="fill" id="tBar"></div></div>
+        <div class="chips" id="tPresets">
+          <button class="chip" data-min="1">1 min</button>
+          <button class="chip" data-min="3">3</button>
+          <button class="chip active" data-min="5">5</button>
+          <button class="chip" data-min="10">10</button>
+          <button class="chip" data-min="15">15</button>
+          <button class="chip" data-min="25">25</button>
+          <button class="chip" data-min="45">45</button>
+          <button class="chip" data-min="60">60</button>
+        </div>
+        <div class="row-btns">
+          <button class="pill-btn" id="tMinus" title="Tirar 1 minuto"><i data-icon="minus"></i> 1 min</button>
+          <button class="pill-btn primary" id="tStart">Iniciar</button>
+          <button class="pill-btn" id="tPlus" title="Somar 1 minuto"><i data-icon="add"></i> 1 min</button>
+        </div>
+      </section>
+
+      <!-- Cronômetro -->
+      <section class="pane hidden" data-pane="stopwatch">
+        <div class="sw">
+          <div class="sw-left">
+            <div class="big-time" id="swDisplay">00:00<small>,00</small></div>
+            <div class="row-btns">
+              <button class="pill-btn" id="swLap" disabled><i data-icon="flag"></i> Volta</button>
+              <button class="pill-btn primary" id="swStart">Iniciar</button>
+              <button class="pill-btn" id="swReset" disabled><i data-icon="restart"></i> Zerar</button>
+            </div>
+          </div>
+          <ol class="laps" id="swLaps"></ol>
+        </div>
+      </section>
+
+      <!-- Enviar pelo Wi-Fi -->
+      <section class="pane hidden" data-pane="share">
+        <div class="share-top">
+          <div class="seg-mini" id="shareMode">
+            <button data-v="phone" class="active"><i data-icon="phone"></i>Celular</button>
+            <button data-v="peers"><i data-icon="pc"></i>Ilhas por perto</button>
+          </div>
+          <span class="share-note">Mesmo Wi-Fi · nada vai para a internet</span>
+        </div>
+        <div class="share-body" id="sharePhone">
+          <div class="share-intro" id="phoneIntro">
+            <div class="share-txt"><strong>Celular e PC, sem cabo</strong><span id="phoneIntroTxt">Mostre o QR e aponte a câmera do celular. Depois é só arrastar arquivos para cá que eles vão para o celular (e o celular manda para o PC).</span></div>
+            <button class="pill-btn primary" id="phoneStart"><i data-icon="qr"></i>Mostrar QR</button>
+          </div>
+          <div class="share-qr hidden" id="phoneOn">
+            <button class="qr-btn" title="Clique para ampliar"><img id="phoneQr" alt="QR code para abrir no celular"><span class="qr-zoom">Ampliar</span></button>
+            <div class="share-txt" id="phoneTxt">
+              <strong>Aponte a câmera do celular</strong>
+              <span id="phoneInfo" class="hidden"></span>
+              <div class="pfiles" id="phoneFiles"></div>
+              <span class="phone-status" id="phoneStatus"><i></i>Esperando o celular abrir o QR…</span>
+              <div class="row-btns left"><button class="pill-btn primary" id="phonePush"><i data-icon="upload"></i>Mandar para o celular</button><button class="pill-btn" id="phoneInbox" title="Arquivos que chegaram do celular"><i data-icon="folder"></i></button><button class="pill-btn" id="phoneStop">Parar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="share-body hidden" id="sharePeers">
+          <div class="peers-head"><span id="peersInfo">Procurando Ilhas na mesma rede…</span>
+            <label class="mini-switch" title="Outras Ilhas na mesma rede podem te oferecer arquivos (você sempre aceita ou recusa)"><input type="checkbox" id="shareVisible"><span class="track"></span>Ficar visível</label></div>
+          <div class="peer-list" id="peerList"></div>
+          <div class="peer-empty" id="peerEmpty">
+            <div class="ilha-loader inline" aria-hidden="true"><div class="ilha-loader-box"></div></div>
+            <span>No outro PC, abra a Ilha, vá em <b>Enviar → Ilhas por perto</b> e ligue <b>Ficar visível</b>.</span>
+          </div>
+        </div>
+        <div class="drop-hint" id="phoneDrop"><i data-icon="phone"></i> Solte para mandar ao celular</div>
+        <div class="share-progress hidden" id="shareProg"><span id="shareProgTxt"></span><div class="t-bar"><div class="fill" id="shareProgBar"></div></div></div>
+      </section>
+
+      <!-- Notas -->
+      <section class="pane hidden" data-pane="notes">
+        <textarea class="notes" id="notes" placeholder="Escreva uma nota rápida… (fica salva neste PC)" spellcheck="false"></textarea>
+        <footer class="sh-foot"><span id="notesInfo">Salva sozinha neste PC</span><button class="link-btn" id="notesCopy">Copiar</button></footer>
+      </section>
+
+      <!-- Sistema -->
+      <section class="pane hidden" data-pane="system">
+        <div class="sys">
+          <div class="sys-row"><i data-icon="cpu"></i><span>Processador</span><div class="sys-bar"><div class="fill" id="sysCpuBar"></div></div><b id="sysCpu">—</b></div>
+          <div class="sys-row"><i data-icon="ram"></i><span>Memória</span><div class="sys-bar"><div class="fill" id="sysRamBar"></div></div><b id="sysRam">—</b></div>
+          <div class="sys-row"><i data-icon="disk"></i><span>Disco C:</span><div class="sys-bar"><div class="fill" id="sysDiskBar"></div></div><b id="sysDisk">—</b></div>
+          <div class="sys-row hidden" id="sysBatRow"><i data-icon="battery"></i><span>Bateria</span><div class="sys-bar"><div class="fill" id="sysBatBar"></div></div><b id="sysBat">—</b></div>
+        </div>
+        <footer class="sh-foot"><span id="sysUp">—</span><span id="sysRamTxt"></span></footer>
+      </section>
+
+      <!-- Prateleira -->
+      <section class="pane hidden" data-pane="shelf">
+        <div class="drop-empty" id="shEmpty">
+          <i data-icon="download"></i>
+          <strong>Arraste arquivos para cá</strong>
+          <span>A Ilha guarda um atalho (não copia). Depois é só clicar para abrir ou arrastar para outra pasta.</span>
+        </div>
+        <div class="shelf hidden" id="shList"></div>
+        <footer class="sh-foot hidden" id="shFoot">
+          <span id="shHint">Clique para abrir · arraste para levar</span>
+          <div class="foot-btns">
+            <span class="drag-all" id="shDragAll" draggable="true" title="Arraste para levar todos os arquivos de uma vez">Arrastar tudo</span>
+            <button class="link-btn" id="shClear">Limpar</button>
+          </div>
+        </footer>
+        <div class="ctx hidden" id="shMenu">
+          <button data-act="open"><i data-icon="open"></i>Abrir</button>
+          <button data-act="reveal"><i data-icon="folder"></i>Mostrar na pasta</button>
+          <button data-act="copy"><i data-icon="copy"></i>Copiar caminho</button>
+          <button data-act="zip"><i data-icon="zip"></i>Compactar .zip</button>
+          <button data-act="phone"><i data-icon="phone"></i>Mandar p/ celular</button>
+          <button data-act="remove"><i data-icon="trash"></i>Tirar da prateleira</button>
+        </div>
+        <div class="drop-hint" id="dropHint"><i data-icon="download"></i> Solte para guardar na prateleira</div>
+      </section>
+    </div>
+
+    <!-- QR code ampliado -->
+    <div class="alert qrbig" id="qrBig" title="Clique para voltar">
+      <img id="qrBigImg" alt="QR code ampliado">
+      <strong>Aponte a câmera do celular</strong>
+      <span id="qrBigUrl"></span>
+      <span class="qr-hint">Mesmo Wi-Fi do PC · clique para voltar</span>
+    </div>
+
+    <!-- Outra Ilha quer enviar arquivos -->
+    <div class="alert offer" id="offer">
+      <div class="al-icon"><i data-icon="share"></i></div>
+      <div class="al-text"><strong id="offerFrom">Uma Ilha</strong><span id="offerWhat">quer te enviar arquivos</span></div>
+      <button class="pill-btn" id="offerNo">Recusar</button>
+      <button class="pill-btn primary" id="offerYes">Aceitar</button>
+    </div>
+
+    <!-- Aviso de tempo esgotado -->
+    <div class="alert" id="alert">
+      <div class="al-icon"><i data-icon="bell"></i></div>
+      <div class="al-text"><strong>Tempo esgotado</strong><span id="alLabel">Timer de 5 min</span></div>
+      <button class="pill-btn" id="alMore"><i data-icon="add"></i> 1 min</button>
+      <button class="pill-btn primary" id="alOk">OK</button>
+    </div>
+  </div>
+  </div>
+
+  <script src="mock.js"></script>
+  <script src="icons.js"></script>
+  <script src="players.js"></script>
+  <script src="island.js"></script>
+  <script src="glue.js"></script>
+</body>
+</html>
