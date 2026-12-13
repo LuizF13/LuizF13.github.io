@@ -666,10 +666,10 @@ i[data-icon] svg { width: 100%; height: 100%; }
 .sapp-foot a:hover { color: var(--ink); }
 .store-empty { grid-column: 1 / -1; text-align: center; color: var(--mid); padding: 40px 0; }
 .store-cta { margin-top: 18px; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 20px; background: var(--ink); color: #fafafa; }
-.store-cta img { border-radius: 12px; }
+.store-cta img { border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }
 .store-cta > div:not(.dl) { flex: 1; display: flex; flex-direction: column; }
 .store-cta strong { font-size: 15.5px; font-weight: 600; }
-.store-cta span { font-size: 13px; color: rgba(250, 250, 250, 0.65); }
+.store-cta > div:not(.dl) span { font-size: 13px; color: rgba(250, 250, 250, 0.65); }
 .store-cta .dl { margin: 0; }
 .store-cta .btn.primary { background: #fafafa; color: var(--ink); }
 .store-cta .btn.primary:hover { background: #fff; }
@@ -682,3 +682,7 @@ i[data-icon] svg { width: 100%; height: 100%; }
   .store-sec { padding: 72px 0; }
 }
 .feats.grid3 li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+/* Logos de verdade dos apps */
+.lv-app.logo { object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--hair); }
+.lv-appcard img, .lv-libcard img, .h-card img { object-fit: contain; }
+.sapp-ico.logo { background: #fff; }

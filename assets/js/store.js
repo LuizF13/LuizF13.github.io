@@ -21,7 +21,9 @@
 
   function card(a, i) {
     var c = catOf(a.category);
-    var ico = a.icon ? '<img src="' + esc(a.icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : icon(c.icon || 'apps');
+    // Logo do app: o do catálogo; se não tiver, o logo oficial guardado no site (assets/img/apps/<id>.png).
+    var src = a.icon || 'assets/img/apps/' + a.id + '.png';
+    var ico = '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-cat-icon="' + esc(c.icon || 'apps') + '" />';
     var seals = '';
     if (a.badges && a.badges.official) seals += '<em class="seal">' + icon('verified') + 'Oficial</em>';
     else if (a.badges && a.badges.verified) seals += '<em class="seal ver">' + icon('check') + 'Verificado</em>';
@@ -31,7 +33,7 @@
     if (a.stats && a.stats.downloads) meta.push('<span>' + icon('download') + fmtCount(a.stats.downloads) + '</span>');
     var link = a.homepage ? '<a href="' + esc(a.homepage) + '" target="_blank" rel="noopener">Site ' + icon('arrowUp') + '</a>' : '';
     return '<article class="sapp" style="--i:' + i + '">' +
-      '<div class="sapp-top"><span class="sapp-ico">' + ico + '</span><div class="sapp-name"><strong>' + esc(a.name) + '</strong><span>' + esc(a.developer || '') + (c.name ? ' · ' + esc(c.name) : '') + '</span></div></div>' +
+      '<div class="sapp-top"><span class="sapp-ico logo">' + ico + '</span><div class="sapp-name"><strong>' + esc(a.name) + '</strong><span>' + esc(a.developer || '') + (c.name ? ' · ' + esc(c.name) : '') + '</span></div></div>' +
       (seals ? '<div class="sapp-seals">' + seals + '</div>' : '') +
       '<p>' + esc(a.description) + '</p>' +
       '<div class="sapp-foot"><div>' + meta.join(' · ') + '</div>' + link + '</div>' +
@@ -49,7 +51,7 @@
     window.fillIcons(grid);
     // Ícone que não carregou: troca pelo da categoria.
     Array.prototype.forEach.call(grid.querySelectorAll('.sapp-ico img'), function (img) {
-      img.addEventListener('error', function () { var sp = img.parentNode; sp.innerHTML = icon('apps'); window.fillIcons(sp); });
+      img.addEventListener('error', function () { var sp = img.parentNode; sp.classList.remove('logo'); sp.innerHTML = icon(img.dataset.catIcon || 'apps'); window.fillIcons(sp); });
     });
   }
 

@@ -22,9 +22,9 @@
   // ---------- Loja ----------
   var APPS = {
     ilha: { name: 'Ilha', dev: 'LuizF13', cat: 'Ilha dinâmica', icon: 'assets/img/ilha.png', size: '116 MB', official: true, open: true, desc: 'Música com capa e controles, apps fazendo som, timer, cronômetro, notas, prateleira de arquivos e envio pelo Wi‑Fi para o celular.' },
-    lively: { name: 'Lively Wallpaper', dev: 'rocksdanister', cat: 'Papéis de parede', iconName: 'wallpaper', size: '', open: true, desc: 'Papéis de parede animados: vídeos, GIFs e páginas da web na área de trabalho.' },
-    powertoys: { name: 'PowerToys', dev: 'Microsoft', cat: 'Produtividade', iconName: 'tuning', size: '', open: true, desc: 'Ferramentas extras da Microsoft: organizar janelas, renomear em massa, conta-gotas e mais.' },
-    flow: { name: 'Flow Launcher', dev: 'Flow Launcher', cat: 'Produtividade', iconName: 'search', size: '', open: true, desc: 'Busca rápida para abrir apps, arquivos e sites pelo teclado.' }
+    lively: { name: 'Lively Wallpaper', dev: 'rocksdanister', cat: 'Papéis de parede', icon: 'assets/img/apps/lively.png', size: '', open: true, desc: 'Papéis de parede animados: vídeos, GIFs e páginas da web na área de trabalho.' },
+    powertoys: { name: 'PowerToys', dev: 'Microsoft', cat: 'Produtividade', icon: 'assets/img/apps/powertoys.png', size: '', open: true, desc: 'Ferramentas extras da Microsoft: organizar janelas, renomear em massa, conta-gotas e mais.' },
+    flow: { name: 'Flow Launcher', dev: 'Flow Launcher', cat: 'Produtividade', icon: 'assets/img/apps/flowlauncher.png', size: '', open: true, desc: 'Busca rápida para abrir apps, arquivos e sites pelo teclado.' }
   };
   var store = $('.lv-page[data-page="loja"]');
   var installBtn = $('#lvInstall');

@@ -90,7 +90,7 @@
   // ---------- Versões e instaladores (GitHub Releases) ----------
   // Busca a versão mais nova na hora. Guarda por 30 min para não gastar o limite da API do GitHub.
   // Se a API falhar, os botões continuam levando para a página "Releases → Latest" do app.
-  var CACHE_MIN = 30;
+  var CACHE_MIN = 10;
   function fmtMB(b) { return Math.round(b / 1048576) + ' MB'; }
   function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch (e) { return ''; } }
   function getJSON(url, key) {
