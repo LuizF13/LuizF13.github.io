@@ -2,16 +2,6 @@
 // os botões de fora abrem abas, e a ilha conta para o site o que está mostrando.
 (function () {
   'use strict';
-  // Ajuste só do site: na Ilha 1.1.6, ao trocar de um app para outro (Discord → Claude) o botão
-  // "Silenciar ..." continuava com o nome do app anterior. Aqui ele é refeito quando o app muda.
-  if (typeof renderAudioPane === 'function') {
-    var origAudioPane = renderAudioPane;
-    renderAudioPane = function (s) { // eslint-disable-line no-global-assign
-      var b = document.getElementById('aMute');
-      if (s && b.dataset.app !== s.id) { b.dataset.app = s.id; b.dataset.state = ''; }
-      return origAudioPane(s);
-    };
-  }
   function toParent(msg) { try { parent.postMessage(Object.assign({ from: 'ilha-demo' }, msg), '*'); } catch (e) { /* sem pai */ } }
   window.addEventListener('message', function (e) {
     var m = e.data || {};
