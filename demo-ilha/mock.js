@@ -199,6 +199,9 @@
     demo: function () { emit('demo'); },
     onDemo: function (fn) { on('demo', fn); },
     onAway: function (fn) { on('away', fn); },
+    // Bichinho: no PC ele sai quando você fica um tempo sem mexer; no site, quem manda é a página (ilha-site.js).
+    onPet: function (fn) { on('pet', fn); },
+    petDemo: function () { emit('pet', { out: true, demo: true }); },
     keyboard: function () { return Promise.resolve(true); },
     copyText: function (t) { try { navigator.clipboard.writeText(t); } catch (e) { /* ok */ } return ok(); },
     sysStats: function () {
@@ -324,6 +327,7 @@
     if (m.type === 'visible') { visible = !!m.on; audioLoop(visible); }
     if (m.type === 'config') setCfg(m.patch || {});
     if (m.type === 'demo') emit('demo');
+    if (m.type === 'pet') emit('pet', { out: !!m.out, demo: !!m.demo });
   });
   window.ILHA_MOCK = { emit: emit, cfg: cfg, HERO: HERO };
 })();

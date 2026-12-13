@@ -681,3 +681,4 @@ i[data-icon] svg { width: 100%; height: 100%; }
   .store-cta .dl, .store-cta .btn { width: 100%; }
   .store-sec { padding: 72px 0; }
 }
+.feats.grid3 li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }

@@ -54,6 +54,35 @@
   $('#ilDock').addEventListener('click', function () { post(main, { type: 'config', patch: { dock: curCfg.dock === 'top' ? 'float' : 'top' } }); });
   $('#ilDemo').addEventListener('click', function () { post(main, { type: 'demo' }); });
 
+  // ---------- Bichinho da ilha ----------
+  // No PC ele sai quando você fica um tempo sem mexer. Aqui: botão para chamar, ou 15 s parado olhando a ilha.
+  var petOut = false, idleT = 0, overFrame = false;
+  function pet(out, demo) {
+    if (out === petOut && !demo) return;
+    petOut = out;
+    post(main, { type: 'pet', out: out, demo: !!demo });
+  }
+  var demoUntil = 0;
+  $('#ilPet').addEventListener('click', function () {
+    petOut = true;
+    demoUntil = Date.now() + 16000; // chamado pelo botão: passeia uns segundos e volta sozinho
+    post(main, { type: 'pet', out: true, demo: true });
+    setTimeout(function () { if (Date.now() >= demoUntil) petOut = false; }, 16100);
+  });
+  function activity() {
+    clearTimeout(idleT);
+    if (Date.now() < demoUntil) return;
+    if (petOut) pet(false); // você voltou: ele corre para a ilha
+    if (!vis.get(main) || reduce) return;
+    idleT = setTimeout(function () { if (vis.get(main) && !overFrame && !document.hidden) pet(true); }, 15000);
+  }
+  ['mousemove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  if (main) {
+    main.addEventListener('mouseenter', function () { overFrame = true; clearTimeout(idleT); });
+    main.addEventListener('mouseleave', function () { overFrame = false; activity(); });
+    window.whenVisible(main, function (v) { if (v) activity(); else { clearTimeout(idleT); if (petOut) pet(false); } });
+  }
+
   function paintCfg(c) {
     curCfg = c;
     $$('#ilThemes button').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === (c.theme || 'blue')); });

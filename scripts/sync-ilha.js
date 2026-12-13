@@ -14,7 +14,9 @@ const read = (p) => git('show', `${ref}:${p}`);
 const out = path.join(__dirname, '..', 'demo-ilha');
 fs.mkdirSync(out, { recursive: true });
 
-for (const f of ['island.js', 'players.js', 'icons.js']) fs.writeFileSync(path.join(out, f), read('renderer/' + f));
+// Todos os scripts que o island.html carrega (icons.js, players.js, island.js, pet.js...).
+const scripts = [...read('renderer/island.html').matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+for (const f of scripts) fs.writeFileSync(path.join(out, f), read('renderer/' + f));
 
 // A fonte já está no site: aponta para ela em vez de copiar de novo.
 let css = read('renderer/island.css');
