@@ -53,6 +53,8 @@
   $('#ilGlow').addEventListener('change', function (e) { post(main, { type: 'config', patch: { fx: e.target.checked ? 'both' : 'inside' } }); });
   $('#ilDock').addEventListener('click', function () { post(main, { type: 'config', patch: { dock: curCfg.dock === 'top' ? 'float' : 'top' } }); });
   $('#ilDemo').addEventListener('click', function () { post(main, { type: 'demo' }); });
+  // Assistente de voz: no site ele "ouve" uma frase pronta (sem microfone) e responde só escrito (sem som).
+  $('#ilVoice').addEventListener('click', function () { post(main, { type: 'assistant' }); });
 
   // ---------- Bichinho da ilha ----------
   // No PC ele sai quando você fica um tempo sem mexer. Aqui: botão para chamar, ou 15 s parado olhando a ilha.

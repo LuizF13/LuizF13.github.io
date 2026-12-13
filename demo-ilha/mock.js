@@ -1,11 +1,38 @@
 // Ponte de MENTIRA para a Ilha rodar no site.
 // No app de verdade, window.ilha conversa com o Windows (players, som dos apps, arquivos, Wi-Fi).
 // Aqui tudo é inventado, mas se comporta igual: Spotify tocando, Discord e Claude fazendo som,
-// prateleira com arquivos, QR para o celular, Ilhas por perto... NADA toca de verdade: a Ilha do site
-// não tem áudio nenhum (o toque do timer fica desligado e o AudioContext é removido).
+// prateleira com arquivos, QR para o celular, Ilhas por perto, assistente de voz... NADA toca de verdade: a Ilha do site
+// não tem áudio nenhum (o toque do timer fica desligado, o AudioContext é mudo e o microfone é de mentira).
 (function () {
   'use strict';
-  try { window.AudioContext = undefined; window.webkitAudioContext = undefined; } catch (e) { /* ok */ }
+  // ---------- Sem som e sem microfone ----------
+  // O assistente de voz da Ilha usa microfone e caixa de som. No site os dois são de MENTIRA:
+  // um "AudioContext" mudo, que não toca nada, e um "microfone" que finge alguém falando por ~2 s.
+  // Assim o código real do assistente roda inteiro, sem pedir permissão e sem fazer barulho.
+  function FakeCtx() { this.sampleRate = 16000; this.destination = {}; this.currentTime = 0; this._t = 0; }
+  var node = function () { return { connect: function (n) { return n || node(); }, disconnect: function () {} }; };
+  FakeCtx.prototype.createMediaStreamSource = function () { return node(); };
+  FakeCtx.prototype.createGain = function () { var n = node(); n.gain = { value: 1 }; return n; };
+  FakeCtx.prototype.createScriptProcessor = function (size) {
+    var ctx = this, p = node(), t0 = Date.now();
+    // Fala de mentira: barulhinho de fundo, ~2,2 s "falando", depois silêncio (o assistente percebe que acabou).
+    ctx._t = setInterval(function () {
+      if (!p.onaudioprocess) return;
+      var el = Date.now() - t0, amp = el < 400 ? 0.003 : el < 2600 ? 0.04 + Math.random() * 0.1 : 0.001;
+      var d = new Float32Array(size);
+      for (var i = 0; i < size; i++) d[i] = (Math.random() * 2 - 1) * amp;
+      p.onaudioprocess({ inputBuffer: { getChannelData: function () { return d; } } });
+    }, Math.round(size / 16000 * 1000));
+    p.disconnect = function () { clearInterval(ctx._t); };
+    return p;
+  };
+  FakeCtx.prototype.close = function () { clearInterval(this._t); return Promise.resolve(); };
+  try { window.AudioContext = FakeCtx; window.webkitAudioContext = undefined; } catch (e) { /* ok */ }
+  var fakeMic = function () { return Promise.resolve({ getTracks: function () { return [{ stop: function () {} }]; } }); };
+  try {
+    if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = fakeMic;
+    else Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: fakeMic } });
+  } catch (e) { /* ok */ }
 
   var params = new URLSearchParams(location.search);
   var HERO = params.has('hero');
@@ -181,6 +208,16 @@
     }, 260);
   }
 
+  // ---------- Conversas de exemplo do assistente ----------
+  var convI = 0;
+  var CONVERSA = [
+    function () { return { heard: 'Pipo, coloca um timer de 5 minutos', text: 'Pronto! Timer de 5 minutos começando agora.', calls: [{ name: 'set_timer', args: { seconds: 300 } }] }; },
+    function () { return { heard: 'Pula essa música', text: 'Feito, passei para a próxima.', calls: [{ name: 'media_control', args: { action: 'next' } }] }; },
+    function () { return { heard: 'Anota aí: comprar pão amanhã cedo', text: 'Anotei nas suas notas: comprar pão amanhã cedo.', calls: [{ name: 'add_note', args: { text: 'Comprar pão amanhã cedo' } }] }; },
+    function () { var d = new Date(); return { heard: 'Que horas são?', text: 'Agora são ' + d.getHours() + ' e ' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes() + '.', calls: [] }; },
+    function () { return { heard: 'Abre o Discord', text: 'Abrindo o Discord para você.', calls: [{ name: 'open_app', args: { name: 'Discord' } }] }; }
+  ];
+
   // ---------- Configurações ----------
   var cfg = { theme: 'blue', fx: 'inside', artColors: true, timerSound: false, hoverExpand: true, offsetY: 10, dock: 'float', hpos: 'center', player: 'auto', showSeconds: false };
   if (HERO) cfg.dock = 'top'; // no topo do site, a ilha fica grudada (formato de "notch")
@@ -202,6 +239,23 @@
     // Bichinho: no PC ele sai quando você fica um tempo sem mexer; no site, quem manda é a página (ilha-site.js).
     onPet: function (fn) { on('pet', fn); },
     petDemo: function () { emit('pet', { out: true, demo: true }); },
+    // Assistente de voz (Pipo): perguntas e respostas prontas. Nada vai para a internet e nada é falado.
+    assistant: {
+      get: function () { return ok({ name: 'Pipo', voice: 'Zephyr', hasKey: true }); },
+      set: function () { return ok(); },
+      setKey: function () { return ok(); },
+      ask: function () {
+        var c = CONVERSA[convI++ % CONVERSA.length]();
+        return later(1100, c);
+      },
+      speak: function () { return ok(null); }, // sem voz: o cartão só mostra o texto
+      tryNow: function () { emit('assistant:go'); },
+      keyPage: function () { return ok(); },
+      openSite: function (url) { toParent({ type: 'note', text: 'No PC, o Pipo abriria ' + url + '.' }); return ok(); },
+      openApp: function (name) { toParent({ type: 'note', text: 'No PC, o Pipo abriria o ' + name + '.' }); return ok(); },
+      onGo: function (fn) { on('assistant:go', fn); },
+      on: function (fn) { on('assistant', fn); }
+    },
     keyboard: function () { return Promise.resolve(true); },
     copyText: function (t) { try { navigator.clipboard.writeText(t); } catch (e) { /* ok */ } return ok(); },
     sysStats: function () {
@@ -328,6 +382,7 @@
     if (m.type === 'config') setCfg(m.patch || {});
     if (m.type === 'demo') emit('demo');
     if (m.type === 'pet') emit('pet', { out: !!m.out, demo: !!m.demo });
+    if (m.type === 'assistant') emit('assistant:go');
   });
   window.ILHA_MOCK = { emit: emit, cfg: cfg, HERO: HERO };
 })();
