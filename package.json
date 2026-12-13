@@ -1,0 +1,13 @@
+{
+  "name": "site",
+  "private": true,
+  "description": "Site da família de apps (Leve, Ilha e Barra). HTML, CSS e JS estáticos para o GitHub Pages.",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node scripts/build-icons.js",
+    "serve": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "@iconify-json/solar": "^1.2.18"
+  }
+}
