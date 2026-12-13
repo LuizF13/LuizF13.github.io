@@ -67,6 +67,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Seções">
         <a href="#leve">Leve</a>
         <a href="#ilha">Ilha</a>
+        <a href="#assistente">Assistente</a>
         <a href="#loja">Loja</a>
         <a href="#lancamento" class="nav-launch hidden" id="navLaunch">Lançamento</a>
         <a href="#codigo">Código aberto</a>
@@ -354,6 +355,57 @@
       </div>
     </section>
 
+    <!-- ===================== Assistente de voz (IA) da Ilha ===================== -->
+    <section class="ai-sec" id="assistente">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow"><i data-icon="chat"></i>Assistente de voz da Ilha</span>
+          <h2>Fale com a sua Ilha.</h2>
+          <p>Aperte <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Espaço</kbd> (ou chame o bichinho pelo nome) e peça. Ele entende, responde com voz natural e faz o pedido para você.</p>
+        </div>
+        <div class="ai-grid">
+          <div class="ai-left reveal">
+            <div class="ai-card">
+              <div class="ai-pipo" aria-hidden="true"><span class="eye"></span><span class="eye"></span></div>
+              <div><strong>Pipo</strong><span>O bichinho da ilha, agora com voz.</span></div>
+            </div>
+            <p class="ai-label">O que dá para pedir</p>
+            <ul class="ai-asks">
+              <li><i data-icon="music"></i>“Pula essa música”</li>
+              <li><i data-icon="hourglass"></i>“Liga um timer de 25 minutos”</li>
+              <li><i data-icon="notes"></i>“Anota: ligar para a minha mãe”</li>
+              <li><i data-icon="apps"></i>“Abre o Discord”</li>
+              <li><i data-icon="explore"></i>“Abre o YouTube”</li>
+            </ul>
+            <button class="btn primary" type="button" data-pipo-demo><i data-icon="play"></i>Ver o Pipo funcionando</button>
+            <div class="ai-notes">
+              <p><i data-icon="shield"></i><span><b>A chave é só sua.</b> Não mande para ninguém nem poste em lugar nenhum. Ela fica guardada criptografada no seu PC.</span></p>
+              <p><i data-icon="clock"></i><span><b>Grátis, com limite por dia.</b> O plano grátis do Gemini tem um limite diário de pedidos.</span></p>
+              <p><i data-icon="volume"></i><span><b>Microfone só quando ele ouve.</b> O que você fala vai para o Gemini, do Google, para ele entender. Chamar pelo nome é escutado pelo próprio Windows, sem internet.</span></p>
+            </div>
+          </div>
+
+          <div class="howto reveal" style="--d: 1">
+            <h3><i data-icon="magic"></i>Como ligar o assistente, passo a passo</h3>
+            <p class="howto-sub">Leva uns 3 minutos e é grátis. Você só precisa de uma conta Google (a mesma do Gmail ou do YouTube).</p>
+            <ol>
+              <li><b>1</b><div><strong>Abra as configurações da Ilha</strong><span>Clique no ícone da Ilha perto do relógio do Windows, ou na engrenagem <i data-icon="settings" class="inl"></i> no cartão da ilha.</span></div></li>
+              <li><b>2</b><div><strong>Vá até “Assistente de voz”</strong><span>Em “Pegar uma chave grátis”, clique em <em>Abrir site</em>. Vai abrir o site do Google AI Studio (<code>aistudio.google.com/apikey</code>).</span></div></li>
+              <li><b>3</b><div><strong>Entre com a sua conta Google</strong><span>Use o seu e-mail e senha do Google, como no Gmail.</span></div></li>
+              <li><b>4</b><div><strong>Clique em “Criar chave de API”</strong><span>Se o Google pedir, aceite os termos. Se pedir um projeto, escolha um ou crie um novo (pode deixar o nome que ele sugerir).</span></div></li>
+              <li><b>5</b><div><strong>Copie a chave</strong><span>É uma sequência longa de letras e números. Copie inteira.</span></div></li>
+              <li><b>6</b><div><strong>Cole na Ilha e salve</strong><span>Volte para as configurações da Ilha, cole no campo <em>Chave do Gemini</em> e clique em <em>Salvar</em>. A Ilha testa a chave e já liga o assistente.</span></div></li>
+              <li><b>7</b><div><strong>Pronto: fale com ele!</strong><span>Aperte <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Espaço</kbd> e diga, por exemplo, “liga um timer de 5 minutos”. Ou clique em <em>Testar agora</em>.</span></div></li>
+            </ol>
+            <div class="howto-extra">
+              <strong>Se quiser, ajuste também:</strong>
+              <span><em>Nome do bichinho</em> · <em>Chamar pelo nome</em> (diga o nome e ele atende) · <em>Volume da voz</em> · <em>Voz</em> (clique em <em>Ouvir</em> para escutar um exemplo)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== Loja (apps do catálogo do Leve, lidos na hora do GitHub) ===================== -->
     <section class="store-sec" id="loja">
       <div class="wrap">
@@ -462,6 +514,7 @@
           <details><summary>Preciso do Leve para usar a Ilha?<i data-icon="down"></i></summary><p>Não. Cada app tem o seu instalador. Mas, com o Leve, dá para instalar a Ilha e outros apps pela loja dele com um clique.</p></details>
           <details><summary>Os apps da loja são seguros?<i data-icon="down"></i></summary><p>A loja só lista apps conhecidos, e o Leve baixa cada um do lugar oficial e confere a impressão digital do arquivo antes de abrir o instalador. Os apps feitos aqui têm o selo “Oficial”.</p></details>
           <details><summary>A Ilha manda meus arquivos para a internet?<i data-icon="down"></i></summary><p>Não. A prateleira guarda só um atalho para o arquivo. O envio para o celular ou para outra Ilha vai direto pela rede Wi‑Fi da sua casa, sem passar pela internet.</p></details>
+          <details><summary>Preciso pagar pelo assistente de voz?<i data-icon="down"></i></summary><p>Não. Ele usa uma chave grátis do Gemini, do Google, que tem um limite de pedidos por dia. Veja o passo a passo em <a href="#assistente">Assistente</a>.</p></details>
           <details><summary>Como desinstalar?<i data-icon="down"></i></summary><p>Como qualquer programa: em Configurações do Windows → Apps, ou pela página “Desinstalar” do Leve.</p></details>
         </div>
       </div>

@@ -133,3 +133,16 @@
     }, 8000);
   }
 })();
+
+// Botões "Ver o Pipo funcionando": leva até a ilha e chama o assistente (sem microfone e sem som).
+(function () {
+  'use strict';
+  var main = document.getElementById('ilFrame');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pipo-demo]'), function (b) {
+    b.addEventListener('click', function () {
+      var demo = document.querySelector('#ilha .app-demo');
+      if (demo) demo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { if (main && main.contentWindow) main.contentWindow.postMessage({ to: 'ilha-demo', type: 'assistant' }, '*'); }, 900);
+    });
+  });
+})();

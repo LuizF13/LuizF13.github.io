@@ -241,9 +241,10 @@
     petDemo: function () { emit('pet', { out: true, demo: true }); },
     // Assistente de voz (Pipo): perguntas e respostas prontas. Nada vai para a internet e nada é falado.
     assistant: {
-      get: function () { return ok({ name: 'Pipo', voice: 'Zephyr', hasKey: true }); },
+      get: function () { return ok({ name: 'Pipo', voice: 'Zephyr', volume: 70, hasKey: true }); },
       set: function () { return ok(); },
       setKey: function () { return ok(); },
+      busy: function () {},
       ask: function () {
         var c = CONVERSA[convI++ % CONVERSA.length]();
         return later(1100, c);

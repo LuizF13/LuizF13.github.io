@@ -34,7 +34,7 @@
         secLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['leve', 'ilha', 'loja', 'codigo', 'lancamento', 'baixar', 'perguntas', 'topo'].forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
+    ['leve', 'ilha', 'assistente', 'loja', 'codigo', 'lancamento', 'baixar', 'perguntas', 'topo'].forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
   }
 
   // ---------- Animação de entrada ----------
