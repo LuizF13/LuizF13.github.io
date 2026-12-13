@@ -9,7 +9,7 @@
 window.LANCAMENTO = {
   mostrar: false,
   data: '',                       // ex.: '2027-01-20T19:00:00-03:00'
-  app: 'leve',                    // qual app o botão de baixar leva: 'leve', 'ilha' ou 'barra'
+  app: 'leve',                    // qual app o botão de baixar leva: 'leve' ou 'ilha'
   etiqueta: 'Prévia de lançamento',
   titulo: 'Vem novidade por aí',
   texto: 'Uma versão nova está chegando. Marque na agenda!',
@@ -20,6 +20,5 @@ window.LANCAMENTO = {
 // Repositórios do GitHub de cada app (de onde vêm as versões e os instaladores).
 window.APPS = {
   leve: { repo: 'LuizF13/leve', nome: 'Leve', artigo: 'o' },
-  ilha: { repo: 'LuizF13/ilha', nome: 'Ilha', artigo: 'a' },
-  barra: { repo: 'LuizF13/barra', nome: 'Barra', artigo: 'a' }
+  ilha: { repo: 'LuizF13/ilha', nome: 'Ilha', artigo: 'a' }
 };

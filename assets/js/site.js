@@ -34,7 +34,7 @@
         secLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['leve', 'ilha', 'barra', 'codigo', 'lancamento', 'baixar', 'topo'].forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
+    ['leve', 'ilha', 'loja', 'codigo', 'lancamento', 'baixar', 'perguntas', 'topo'].forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
   }
 
   // ---------- Animação de entrada ----------
@@ -84,17 +84,7 @@
     new IntersectionObserver(function (entries) { entries.forEach(function (en) { cb(en.isIntersecting); }); }, { threshold: 0.15 }).observe(el);
   };
 
-  // ---------- Relógio da barra ----------
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function tickClock() {
-    var d = new Date();
-    var t = pad(d.getHours()) + ':' + pad(d.getMinutes());
-    var ds = pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
-    $('#hClock').textContent = t; $('#hDate').textContent = ds;
-    var bt = $('#brTime'), bd = $('#brDate');
-    if (bt) { bt.textContent = t; bd.textContent = ds + '/' + d.getFullYear(); }
-  }
-  tickClock(); setInterval(tickClock, 15000);
   $('#year').textContent = new Date().getFullYear();
 
   // ---------- Versões e instaladores (GitHub Releases) ----------

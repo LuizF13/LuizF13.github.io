@@ -1,1 +1,1 @@
-Ilha 1.1.7 (copiada de ilha/renderer por scripts/sync-ilha.js)
+Ilha 1.1.9 (tag v1.1.9, copiada por scripts/sync-ilha.js)

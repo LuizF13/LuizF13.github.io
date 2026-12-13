@@ -1,4 +1,4 @@
-// Demonstração do Leve: uma janela de exemplo que se usa sozinha (com um cursor de mentira).
+// Demonstração do Leve (launcher e loja): uma janela de exemplo que se usa sozinha, com um cursor de mentira.
 // Passando o mouse por cima, o cursor some e dá para clicar de verdade.
 (function () {
   'use strict';
@@ -14,76 +14,43 @@
     $$('.lv-nav').forEach(function (b) { b.classList.toggle('on', b.dataset.page === page); });
     $$('.lv-page').forEach(function (p) { p.classList.toggle('on', p.dataset.page === page); });
   }
-  $$('.lv-nav').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.page); }); });
-
-  // ---------- Visão geral: processador e memória ----------
-  var TOTAL = 16, BASE_USED = 11.4;
-  var used = BASE_USED, cpu = 23;
-  var C = 113.1;
-  function fmt(n) { return n.toFixed(1).replace('.', ','); }
-  function drawStats() {
-    var ramPct = Math.round(used / TOTAL * 100);
-    $('#lvCpu').textContent = Math.round(cpu);
-    $('#lvRam').textContent = ramPct;
-    $('#lvRamGb').textContent = fmt(used) + ' de ' + TOTAL + ' GB';
-    $('#lvCpuRing').style.strokeDashoffset = C * (1 - cpu / 100);
-    $('#lvRamRing').style.strokeDashoffset = C * (1 - ramPct / 100);
-  }
-  // Número que anda até o valor novo.
-  function tweenUsed(to) {
-    var from = used, t0 = performance.now();
-    (function step(t) {
-      var k = Math.min(1, (t - t0) / 700);
-      used = from + (to - from) * (1 - Math.pow(1 - k, 3));
-      drawStats();
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  $$('[data-close]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var row = b.closest('.lv-row');
-      if (row.classList.contains('gone')) return;
-      row.classList.add('gone');
-      tweenUsed(Math.max(4, used - parseFloat(row.dataset.ram)));
-      cpu = Math.max(6, cpu - 6); drawStats();
-    });
-  });
-  setTimeout(drawStats, 300);
-  setInterval(function () {
-    if (document.hidden) return;
-    cpu = Math.max(5, Math.min(48, cpu + (Math.random() - 0.5) * 9));
-    drawStats();
-  }, 1600);
+  $$('.lv-nav').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.page); if (b.dataset.page === 'loja') closeDetail(); }); });
+  // Saudação conforme a hora.
+  var h = new Date().getHours();
+  $('.lv-page[data-page="inicio"] h3').textContent = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
 
   // ---------- Loja ----------
   var APPS = {
-    ilha: { name: 'Ilha', cat: 'Ilha dinâmica', icon: 'assets/img/ilha.png', size: '116 MB', official: true, desc: 'Música com capa e controles, timer, cronômetro, notas, prateleira de arquivos e envio pelo Wi‑Fi para o celular.' },
-    barra: { name: 'Barra', cat: 'Barra de tarefas', icon: 'assets/img/barra.png', size: '116 MB', official: true, desc: 'Barra de tarefas de vidro líquido: barra inteira ou doca, widgets e tudo no lugar que você quiser.' },
-    lively: { name: 'Lively Wallpaper', cat: 'Papéis de parede', iconName: 'wallpaper', size: '', desc: 'Papéis de parede animados: vídeos, GIFs e páginas da web na área de trabalho.' },
-    powertoys: { name: 'PowerToys', cat: 'Produtividade', iconName: 'tuning', size: '', desc: 'Ferramentas extras da Microsoft: organizar janelas, renomear em massa, conta-gotas e mais.' }
+    ilha: { name: 'Ilha', dev: 'LuizF13', cat: 'Ilha dinâmica', icon: 'assets/img/ilha.png', size: '116 MB', official: true, open: true, desc: 'Música com capa e controles, apps fazendo som, timer, cronômetro, notas, prateleira de arquivos e envio pelo Wi‑Fi para o celular.' },
+    lively: { name: 'Lively Wallpaper', dev: 'rocksdanister', cat: 'Papéis de parede', iconName: 'wallpaper', size: '', open: true, desc: 'Papéis de parede animados: vídeos, GIFs e páginas da web na área de trabalho.' },
+    powertoys: { name: 'PowerToys', dev: 'Microsoft', cat: 'Produtividade', iconName: 'tuning', size: '', open: true, desc: 'Ferramentas extras da Microsoft: organizar janelas, renomear em massa, conta-gotas e mais.' },
+    flow: { name: 'Flow Launcher', dev: 'Flow Launcher', cat: 'Produtividade', iconName: 'search', size: '', open: true, desc: 'Busca rápida para abrir apps, arquivos e sites pelo teclado.' }
   };
   var store = $('.lv-page[data-page="loja"]');
   var installBtn = $('#lvInstall');
   var steps = $('#lvSteps');
-  var installing = 0;
+  var installing = 0, current = 'ilha', ilhaInstalled = false;
   function openApp(id) {
     var a = APPS[id];
+    current = id;
     var head = $('.lv-dhead');
-    var old = head.firstElementChild;
     var icon;
     if (a.icon) { icon = document.createElement('img'); icon.src = a.icon; icon.alt = ''; }
     else { icon = document.createElement('span'); icon.className = 'lv-ico'; icon.innerHTML = '<i data-icon="' + a.iconName + '"></i>'; window.fillIcons(icon); }
-    head.replaceChild(icon, old);
+    head.replaceChild(icon, head.firstElementChild);
     $('#lvDName').textContent = a.name;
+    $('#lvDDev').textContent = a.dev;
     $('#lvDCat').textContent = a.cat;
     $('.lv-seals .seal:not(.open)').style.display = a.official ? '' : 'none';
     $('#lvDDesc').textContent = a.desc;
     resetInstall(a);
+    if (id === 'ilha' && ilhaInstalled) setOpen();
     store.classList.add('detail');
   }
+  function closeDetail() { store.classList.remove('detail'); resetInstall(); }
   function resetInstall(a) {
     clearTimeout(installing); installing = 0;
-    a = a || APPS.ilha;
+    a = a || APPS[current];
     installBtn.className = 'lv-btn primary big';
     installBtn.disabled = false;
     installBtn.innerHTML = '<i data-icon="download"></i>Instalar' + (a.size ? ' · ' + a.size : '');
@@ -92,10 +59,18 @@
     $$('.lv-step').forEach(function (s) { s.className = 'lv-step'; });
     $('#lvMeter').style.width = '0%';
   }
+  function setOpen() {
+    installBtn.disabled = false;
+    installBtn.className = 'lv-btn big ok';
+    installBtn.innerHTML = '<i data-icon="check"></i>Abrir';
+    window.fillIcons(installBtn);
+  }
   $$('.lv-appcard').forEach(function (c) { c.addEventListener('click', function () { openApp(c.dataset.app); }); });
-  $('#lvBack').addEventListener('click', function () { store.classList.remove('detail'); resetInstall(); });
+  $('#lvHeroBtn').addEventListener('click', function () { go('loja'); openApp('ilha'); });
+  $('#lvBack').addEventListener('click', closeDetail);
   installBtn.addEventListener('click', function () {
-    if (installBtn.disabled || installBtn.classList.contains('ok')) return;
+    if (installBtn.disabled) return;
+    if (installBtn.classList.contains('ok')) { go('biblioteca'); return; }
     installBtn.disabled = true;
     installBtn.textContent = 'Instalando…';
     steps.classList.add('on');
@@ -111,25 +86,26 @@
         st[1].className = 'lv-step done'; st[2].className = 'lv-step run';
         installing = setTimeout(function () {
           st[2].className = 'lv-step done';
-          installBtn.disabled = false;
-          installBtn.className = 'lv-btn big ok';
-          installBtn.innerHTML = '<i data-icon="check"></i>Abrir';
-          window.fillIcons(installBtn);
+          setOpen();
+          if (current === 'ilha') { ilhaInstalled = true; $('#lvLibIlha').classList.remove('hidden'); }
         }, 800);
       }, 800);
     })();
+  });
+  $('#lvOpenIlha').addEventListener('click', function () {
+    var b = $('#lvOpenIlha');
+    b.innerHTML = 'Abrindo…';
+    setTimeout(function () { b.innerHTML = '<i data-icon="play"></i>Abrir'; window.fillIcons(b); }, 1400);
   });
   // Busca: deixa claro o que combina com o texto.
   function setQuery(q) {
     $('#lvQuery').textContent = q;
     var s = q.toLowerCase();
-    $$('.lv-appcard').forEach(function (c) {
-      c.classList.toggle('dim', !!s && c.textContent.toLowerCase().indexOf(s) < 0);
-    });
+    $$('.lv-appcard').forEach(function (c) { c.classList.toggle('dim', !!s && c.textContent.toLowerCase().indexOf(s) < 0); });
   }
 
   // ---------- Cursor automático ----------
-  var token = 0;          // muda quando a demonstração precisa parar
+  var token = 0;
   var visible = false, userHere = false, resumeT = 0;
   function sleep(ms, tok) { return new Promise(function (res, rej) { setTimeout(function () { tok === token ? res() : rej('stop'); }, ms); }); }
   function posOf(el) {
@@ -145,10 +121,9 @@
   function click(el, tok) {
     return moveTo(el, tok).then(function () {
       cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click');
-      var target = el.closest('.sw') || el;
-      target.classList.add('press');
-      setTimeout(function () { target.classList.remove('press'); }, 160);
-      if (el.matches('.sw')) el.querySelector('input').click(); else el.click();
+      el.classList.add('press');
+      setTimeout(function () { el.classList.remove('press'); }, 160);
+      el.click();
       return sleep(250, tok);
     });
   }
@@ -163,41 +138,33 @@
     });
   }
   function resetAll() {
-    $$('.lv-row.gone').forEach(function (r) { r.classList.remove('gone'); });
-    used = BASE_USED; drawStats();
-    var sw = $('#lvSwDemo input'); sw.checked = true;
+    ilhaInstalled = false;
+    $('#lvLibIlha').classList.add('hidden');
     setQuery('');
-    store.classList.remove('detail');
-    resetInstall();
-    go('geral');
+    closeDetail();
+    go('inicio');
   }
   function run() {
     var tok = ++token;
     cursor.classList.remove('off');
     resetAll();
     var nav = function (p) { return $('.lv-nav[data-page="' + p + '"]'); };
-    sleep(900, tok)
-      .then(function () { return click($('.lv-row[data-ram="2.1"] [data-close]'), tok); })
-      .then(function () { return sleep(900, tok); })
-      .then(function () { return click($('.lv-row[data-ram="1.3"] [data-close]'), tok); })
-      .then(function () { return sleep(1300, tok); })
-      .then(function () { return click(nav('inicio'), tok); })
-      .then(function () { return sleep(700, tok); })
-      .then(function () { return click($('#lvSwDemo'), tok); })
-      .then(function () { return sleep(1100, tok); })
+    sleep(1200, tok)
       .then(function () { return click(nav('loja'), tok); })
-      .then(function () { return sleep(600, tok); })
+      .then(function () { return sleep(500, tok); })
       .then(function () { return moveTo($('.lv-search'), tok); })
-      .then(function () { return typeText('ilha', tok); })
-      .then(function () { return sleep(700, tok); })
-      .then(function () { return click($('.lv-appcard[data-app="ilha"]'), tok); })
-      .then(function () { return sleep(800, tok); })
+      .then(function () { return typeText('wall', tok); })
+      .then(function () { return sleep(900, tok); })
+      .then(function () { setQuery(''); return click(nav('inicio'), tok); })
+      .then(function () { return sleep(900, tok); })
+      .then(function () { return click($('#lvHeroBtn'), tok); })
+      .then(function () { return sleep(900, tok); })
       .then(function () { return click(installBtn, tok); })
       .then(function () { return sleep(4300, tok); })
-      .then(function () { return click($('#lvBack'), tok); })
-      .then(function () { setQuery(''); return sleep(900, tok); })
-      .then(function () { return click(nav('geral'), tok); })
-      .then(function () { return sleep(1800, tok); })
+      .then(function () { return click(nav('biblioteca'), tok); })
+      .then(function () { return sleep(1100, tok); })
+      .then(function () { return click($('#lvOpenIlha'), tok); })
+      .then(function () { return sleep(2200, tok); })
       .then(function () { if (tok === token) run(); })
       .catch(function () { /* parou */ });
   }
@@ -214,7 +181,6 @@
     clearTimeout(resumeT);
     resumeT = setTimeout(function () { userHere = false; maybeRun(); }, 2500);
   });
-  // No celular: um toque pausa a demonstração por alguns segundos.
   lv.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
     userHere = true; stop(); clearTimeout(resumeT);

@@ -3,13 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Família Leve — Leve, Ilha e Barra para Windows</title>
-  <meta name="description" content="Três apps grátis e de código aberto para Windows 11: o Leve (launcher e otimizador com loja de apps), a Ilha (ilha dinâmica no topo da tela) e a Barra (barra de tarefas de vidro líquido)." />
+  <title>Leve e Ilha · loja de apps e ilha dinâmica para Windows 11</title>
+  <meta name="description" content="Leve é um launcher com loja de apps testados que instala tudo com um clique. Ilha traz a ilha dinâmica do iPhone para o topo do Windows, com música, timer, arquivos e envio para o celular. Grátis e de código aberto." />
+  <meta name="keywords" content="ilha dinâmica windows, dynamic island windows 11, loja de apps windows, launcher windows, personalizar windows 11, spotify ilha dinâmica" />
+  <meta name="author" content="LuizF13" />
   <meta name="theme-color" content="#f5f5f5" />
+  <link rel="canonical" href="https://luizf13.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Família Leve — Leve, Ilha e Barra" />
-  <meta property="og:description" content="Launcher com loja, ilha dinâmica e barra de tarefas de vidro líquido. Grátis e de código aberto." />
-  <meta property="og:image" content="assets/img/leve.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Família Leve" />
+  <meta property="og:url" content="https://luizf13.github.io/" />
+  <meta property="og:title" content="Leve e Ilha: seu Windows, do seu jeito" />
+  <meta property="og:description" content="A ilha dinâmica do iPhone no seu Windows e uma loja de apps testados que instala com um clique. Grátis e de código aberto." />
+  <meta property="og:image" content="https://luizf13.github.io/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A Ilha tocando música no topo da tela e a loja do Leve" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Leve e Ilha: seu Windows, do seu jeito" />
+  <meta name="twitter:description" content="A ilha dinâmica do iPhone no seu Windows e uma loja de apps testados. Grátis e de código aberto." />
+  <meta name="twitter:image" content="https://luizf13.github.io/assets/img/og.png" />
+  <script type="application/ld+json">
+  [
+    { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Leve", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "description": "Launcher com loja de apps testados para Windows 11.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }, "url": "https://luizf13.github.io/#leve", "downloadUrl": "https://github.com/LuizF13/leve/releases/latest", "license": "https://opensource.org/license/mit" },
+    { "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ilha", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "description": "Ilha dinâmica no topo da tela do Windows: música, timer, arquivos e envio para o celular.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }, "url": "https://luizf13.github.io/#ilha", "downloadUrl": "https://github.com/LuizF13/ilha/releases/latest", "license": "https://opensource.org/license/mit" }
+  ]
+  </script>
   <link rel="icon" type="image/png" href="assets/img/leve.png" />
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/site.css" />
@@ -32,8 +51,6 @@
       </mask>
     </defs>
   </svg>
-  <!-- Filtros do vidro líquido da Barra (criados pelo glass.js) -->
-  <svg id="glassFilters" class="sr-svg" aria-hidden="true"><defs></defs></svg>
 
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -44,14 +61,13 @@
         <span class="brand-stack" aria-hidden="true">
           <img src="assets/img/leve.png" alt="" width="26" height="26" />
           <img src="assets/img/ilha.png" alt="" width="26" height="26" />
-          <img src="assets/img/barra.png" alt="" width="26" height="26" />
         </span>
         <strong>Família Leve</strong>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Seções">
         <a href="#leve">Leve</a>
         <a href="#ilha">Ilha</a>
-        <a href="#barra">Barra</a>
+        <a href="#loja">Loja</a>
         <a href="#lancamento" class="nav-launch hidden" id="navLaunch">Lançamento</a>
         <a href="#codigo">Código aberto</a>
         <a href="https://github.com/LuizF13" class="nav-gh-m" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a>
@@ -69,9 +85,9 @@
     <section class="hero" id="topo">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="wrap hero-text">
-        <a class="eyebrow-chip reveal" href="#codigo"><span class="dot"></span>3 apps · grátis · código aberto (MIT)<i data-icon="arrow"></i></a>
+        <a class="eyebrow-chip reveal" href="#codigo"><span class="dot"></span>2 apps · grátis · código aberto (MIT)<i data-icon="arrow"></i></a>
         <h1 class="reveal" style="--d: 1">Seu Windows <span class="shine">leve, bonito</span> <br />e do seu jeito.</h1>
-        <p class="lead reveal" style="--d: 2">Três apps que trabalham juntos: o <a href="#leve">Leve</a> otimiza o PC e tem uma loja de apps, a <a href="#ilha">Ilha</a> coloca uma ilha dinâmica no topo da tela e a <a href="#barra">Barra</a> troca a barra de tarefas por uma de vidro líquido.</p>
+        <p class="lead reveal" style="--d: 2">Dois apps que trabalham juntos: o <a href="#leve">Leve</a> é um launcher com uma loja de apps testados, que instala tudo com um clique, e a <a href="#ilha">Ilha</a> coloca a ilha dinâmica do iPhone no topo da sua tela.</p>
         <div class="hero-cta reveal" style="--d: 3">
           <a class="btn primary lg" href="#baixar"><i data-icon="download"></i>Baixar os apps</a>
           <a class="btn ghost lg" href="https://github.com/LuizF13" target="_blank" rel="noopener"><i data-icon="github"></i>Ver no GitHub</a>
@@ -79,9 +95,9 @@
         <p class="hero-note reveal" style="--d: 4"><i data-icon="shield"></i>Para Windows 11 · sem anúncios · sem coleta de dados</p>
       </div>
 
-      <!-- Tela de exemplo com os três apps juntos -->
+      <!-- Tela de exemplo com os dois apps juntos -->
       <div class="wrap hero-stage-wrap reveal" style="--d: 4">
-        <div class="fit" data-w="1120" data-h="640" id="heroFit">
+        <div class="fit" data-w="1120" data-h="600" id="heroFit">
           <div class="screen hero-screen" id="heroScreen">
             <div class="wall"></div>
             <!-- Ilha (a de verdade, grudada no topo) -->
@@ -91,11 +107,10 @@
               <div class="h-side">
                 <div class="lights"><i></i><i></i><i></i></div>
                 <div class="h-brand"><img src="assets/img/leve.png" alt="" /><strong>Leve</strong></div>
-                <span class="h-nav"><i data-icon="home"></i>Visão geral</span>
-                <span class="h-nav"><i data-icon="apps"></i>Apps abertos</span>
-                <span class="h-nav"><i data-icon="rocket"></i>Inicialização</span>
-                <span class="h-nav"><i data-icon="trash"></i>Desinstalar</span>
-                <span class="h-nav on"><i data-icon="shop"></i>Loja</span>
+                <span class="h-nav on"><i data-icon="home"></i>Início</span>
+                <span class="h-nav"><i data-icon="explore"></i>Explorar</span>
+                <span class="h-nav"><i data-icon="apps"></i>Biblioteca</span>
+                <span class="h-nav"><i data-icon="refresh"></i>Atualizações</span>
               </div>
               <div class="h-main">
                 <h3>Loja</h3>
@@ -103,31 +118,20 @@
                 <div class="h-search"><i data-icon="search"></i><span class="typing">ilha dinâmica</span></div>
                 <div class="h-cards">
                   <div class="h-card"><img src="assets/img/ilha.png" alt="" /><strong>Ilha</strong><span>Ilha dinâmica no topo da tela.</span><em class="h-get">Instalar</em></div>
-                  <div class="h-card"><img src="assets/img/barra.png" alt="" /><strong>Barra</strong><span>Barra de tarefas de vidro.</span><em class="h-get">Instalar</em></div>
                   <div class="h-card"><span class="h-ico"><i data-icon="wallpaper"></i></span><strong>Lively Wallpaper</strong><span>Papéis de parede animados.</span><em class="h-get">Instalar</em></div>
+                  <div class="h-card"><span class="h-ico"><i data-icon="tuning"></i></span><strong>PowerToys</strong><span>Ferramentas extras da Microsoft.</span><em class="h-get">Instalar</em></div>
                 </div>
               </div>
-            </div>
-            <!-- Barra -->
-            <div class="h-dock">
-              <span class="h-start"><b></b><b></b><b></b><b></b></span>
-              <span class="h-app"><img src="assets/img/leve.png" alt="" /></span>
-              <span class="h-app"><img src="assets/img/ilha.png" alt="" /></span>
-              <span class="h-app"><img src="assets/img/barra.png" alt="" /></span>
-              <span class="h-app tint-a"><i data-icon="folder"></i></span>
-              <span class="h-app tint-b"><i data-icon="music"></i></span>
-              <span class="h-sep"></span>
-              <span class="h-clock"><strong id="hClock">14:32</strong><small id="hDate">13/12</small></span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Atalhos para os três apps -->
+      <!-- Atalhos -->
       <div class="wrap trio">
         <a class="trio-card reveal" href="#leve" style="--d: 0">
           <img src="assets/img/leve.png" alt="" width="48" height="48" />
-          <div><strong>Leve</strong><span>Launcher e otimizador, com loja de apps.</span></div>
+          <div><strong>Leve</strong><span>Launcher com loja de apps testados.</span></div>
           <em class="ver" data-ver="leve">—</em>
         </a>
         <a class="trio-card reveal" href="#ilha" style="--d: 1">
@@ -135,10 +139,10 @@
           <div><strong>Ilha</strong><span>Ilha dinâmica no topo da tela.</span></div>
           <em class="ver" data-ver="ilha">—</em>
         </a>
-        <a class="trio-card reveal" href="#barra" style="--d: 2">
-          <img src="assets/img/barra.png" alt="" width="48" height="48" />
-          <div><strong>Barra</strong><span>Barra de tarefas de vidro líquido.</span></div>
-          <em class="ver" data-ver="barra">—</em>
+        <a class="trio-card reveal" href="#loja" style="--d: 2">
+          <span class="trio-ico"><i data-icon="shop"></i></span>
+          <div><strong>Loja de apps</strong><span>Tudo o que dá para instalar pelo Leve.</span></div>
+          <em class="ver" id="storeCount">—</em>
         </a>
       </div>
     </section>
@@ -171,20 +175,20 @@
         <div class="app-copy">
           <div class="app-id reveal">
             <span class="orb"><span class="ai-loader" aria-hidden="true"><span class="ai-loader-box"></span></span><img src="assets/img/leve.png" alt="" width="56" height="56" /></span>
-            <div><span class="eyebrow">01 · Launcher e otimizador</span><h2>Leve</h2></div>
+            <div><span class="eyebrow">01 · Launcher e loja de apps</span><h2>Leve</h2></div>
           </div>
-          <p class="app-lead reveal" style="--d: 1">O centro de tudo. Mostra o que está pesando no PC, fecha apps com um clique, controla o que abre junto com o Windows e tem uma <strong>loja de apps</strong> para instalar a Ilha, a Barra e outros apps testados.</p>
+          <p class="app-lead reveal" style="--d: 1">O seu lugar para achar e instalar apps bons para o Windows. A <strong>loja do Leve</strong> tem apps testados, com selos claros, e instala tudo com um clique, direto do site oficial de cada app.</p>
           <ul class="feats reveal" style="--d: 2">
-            <li><i data-icon="cpu"></i><div><strong>Fecha apps pesados</strong><span>Veja quem gasta processador e memória e feche na hora.</span></div></li>
-            <li><i data-icon="rocket"></i><div><strong>Inicialização sob controle</strong><span>Ligue e desligue o que abre junto com o Windows.</span></div></li>
-            <li><i data-icon="shop"></i><div><strong>Loja de apps</strong><span>Selos de oficial, verificado e código aberto. Instala com um clique.</span></div></li>
-            <li><i data-icon="trash"></i><div><strong>Desinstala sem complicação</strong><span>Abre o desinstalador oficial de cada programa.</span></div></li>
-            <li><i data-icon="shield"></i><div><strong>Seguro</strong><span>Processos e arquivos do Windows ficam protegidos.</span></div></li>
+            <li><i data-icon="shop"></i><div><strong>Loja de apps</strong><span>Apps escolhidos e testados, separados por categoria.</span></div></li>
+            <li><i data-icon="download"></i><div><strong>Instala com um clique</strong><span>Baixa do lugar oficial, confere o arquivo e abre o instalador.</span></div></li>
+            <li><i data-icon="verified"></i><div><strong>Selos claros</strong><span>Oficial, Verificado e Código aberto: você sabe o que está instalando.</span></div></li>
+            <li><i data-icon="apps"></i><div><strong>Biblioteca</strong><span>Seus apps num lugar só, para abrir com um clique.</span></div></li>
+            <li><i data-icon="sparkle"></i><div><strong>Loja sempre nova</strong><span>App novo aparece sozinho, sem precisar atualizar o Leve.</span></div></li>
             <li><i data-icon="refresh"></i><div><strong>Atualiza sozinho</strong><span>Baixa a versão nova e mostra um botão “Reiniciar”.</span></div></li>
           </ul>
           <div class="dl reveal" style="--d: 3" data-app="leve">
             <a class="btn primary lg" data-dl href="https://github.com/LuizF13/leve/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar o Leve</span></a>
-            <a class="btn ghost lg" href="https://github.com/LuizF13/leve" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a>
+            <a class="btn ghost lg" href="#loja"><i data-icon="shop"></i>Ver os apps da loja</a>
             <p class="dl-meta" data-dl-meta>Windows 11 · grátis</p>
           </div>
         </div>
@@ -195,80 +199,51 @@
             <div class="lv" id="lv">
               <aside class="lv-side">
                 <div class="lights"><i></i><i></i><i></i></div>
-                <div class="lv-brand"><img src="assets/img/leve.png" alt="" /><div><strong>Leve</strong><small>Otimizador</small></div></div>
-                <span class="lv-label">Início</span>
-                <button class="lv-nav on" data-page="geral"><i data-icon="home"></i>Visão geral</button>
-                <button class="lv-nav" data-page="inicio"><i data-icon="rocket"></i>Inicialização</button>
-                <button class="lv-nav" data-page="desinstalar"><i data-icon="trash"></i>Desinstalar</button>
+                <div class="lv-brand"><img src="assets/img/leve.png" alt="" /><div><strong>Leve</strong><small>Loja de apps</small></div></div>
                 <span class="lv-label">Loja</span>
-                <button class="lv-nav" data-page="loja"><i data-icon="shop"></i>Explorar</button>
-                <div class="lv-safe"><i data-icon="shield"></i><span>Arquivos do Windows protegidos</span></div>
+                <button class="lv-nav on" data-page="inicio"><i data-icon="home"></i>Início</button>
+                <button class="lv-nav" data-page="loja"><i data-icon="explore"></i>Explorar</button>
+                <button class="lv-nav" data-page="biblioteca"><i data-icon="apps"></i>Biblioteca</button>
+                <div class="lv-safe"><i data-icon="shield"></i><span>Apps conferidos antes de instalar</span></div>
               </aside>
               <div class="lv-main">
-                <!-- Visão geral -->
-                <section class="lv-page on" data-page="geral">
-                  <h3>Visão geral</h3>
-                  <p class="lv-sub">Tudo leve por aqui.</p>
-                  <div class="lv-stats">
-                    <div class="lv-card lv-stat">
-                      <svg viewBox="0 0 44 44" class="ring"><circle cx="22" cy="22" r="18" /><circle cx="22" cy="22" r="18" class="val" id="lvCpuRing" /></svg>
-                      <div><span>Processador</span><strong><b id="lvCpu">23</b>%</strong></div>
-                    </div>
-                    <div class="lv-card lv-stat">
-                      <svg viewBox="0 0 44 44" class="ring"><circle cx="22" cy="22" r="18" /><circle cx="22" cy="22" r="18" class="val" id="lvRamRing" /></svg>
-                      <div><span>Memória</span><strong><b id="lvRam">71</b>%</strong><small id="lvRamGb">11,4 de 16 GB</small></div>
-                    </div>
+                <!-- Início -->
+                <section class="lv-page on" data-page="inicio">
+                  <h3>Boa noite</h3>
+                  <p class="lv-sub">Achamos uns apps que combinam com você.</p>
+                  <div class="lv-hero">
+                    <img src="assets/img/ilha.png" alt="" />
+                    <div><em>Destaque</em><strong>Ilha</strong><span>A ilha dinâmica do iPhone no topo do seu Windows.</span></div>
+                    <button class="lv-btn light" id="lvHeroBtn">Ver</button>
                   </div>
                   <div class="lv-card lv-list">
-                    <div class="lv-list-head"><strong>Apps mais pesados</strong><span>Feche o que não está usando</span></div>
-                    <div class="lv-row" data-ram="2.1"><span class="lv-app a1"><i data-icon="game"></i></span><div><strong>Jogo de corrida</strong><small>2,1 GB</small></div><button class="lv-btn" data-close>Fechar</button></div>
-                    <div class="lv-row" data-ram="1.3"><span class="lv-app a2"><i data-icon="search"></i></span><div><strong>Navegador · 24 abas</strong><small>1,3 GB</small></div><button class="lv-btn" data-close>Fechar</button></div>
-                    <div class="lv-row" data-ram="0.6"><span class="lv-app a3"><i data-icon="users"></i></span><div><strong>Chat de vídeo</strong><small>640 MB</small></div><button class="lv-btn" data-close>Fechar</button></div>
+                    <div class="lv-list-head"><strong>Mais baixados</strong><span>esta semana</span></div>
+                    <div class="lv-row"><span class="rank">1</span><span class="lv-app a5"><i data-icon="wallpaper"></i></span><div><strong>Lively Wallpaper</strong><small>Papéis de parede animados</small></div><span class="lv-dl"><i data-icon="download"></i>18 mi</span></div>
+                    <div class="lv-row"><span class="rank">2</span><span class="lv-app a2"><i data-icon="tuning"></i></span><div><strong>PowerToys</strong><small>Ferramentas extras da Microsoft</small></div><span class="lv-dl"><i data-icon="download"></i>34 mi</span></div>
+                    <div class="lv-row"><span class="rank">3</span><span class="lv-app a4"><i data-icon="music"></i></span><div><strong>Spicetify</strong><small>Temas para o Spotify</small></div><span class="lv-dl"><i data-icon="download"></i>2 mi</span></div>
                   </div>
                 </section>
-                <!-- Inicialização -->
-                <section class="lv-page" data-page="inicio">
-                  <h3>Inicialização</h3>
-                  <p class="lv-sub">O que abre junto com o Windows.</p>
-                  <div class="lv-card lv-list">
-                    <div class="lv-row"><span class="lv-app a4"><i data-icon="music"></i></span><div><strong>Player de música</strong><small>Impacto alto</small></div><label class="sw"><input type="checkbox" checked /><span></span></label></div>
-                    <div class="lv-row"><span class="lv-app a3"><i data-icon="users"></i></span><div><strong>Chat de voz</strong><small>Impacto médio</small></div><label class="sw" id="lvSwDemo"><input type="checkbox" checked /><span></span></label></div>
-                    <div class="lv-row"><span class="lv-app a1"><i data-icon="game"></i></span><div><strong>Loja de jogos</strong><small>Impacto alto</small></div><label class="sw"><input type="checkbox" /><span></span></label></div>
-                    <div class="lv-row"><span class="lv-app a5"><i data-icon="upload"></i></span><div><strong>Nuvem de arquivos</strong><small>Impacto baixo</small></div><label class="sw"><input type="checkbox" checked /><span></span></label></div>
-                    <div class="lv-row"><span class="lv-app a6"><i data-icon="pill"></i></span><div><strong>Ilha</strong><small>Impacto baixo</small></div><label class="sw"><input type="checkbox" checked /><span></span></label></div>
-                  </div>
-                </section>
-                <!-- Desinstalar -->
-                <section class="lv-page" data-page="desinstalar">
-                  <h3>Desinstalar</h3>
-                  <p class="lv-sub">Abre o desinstalador oficial de cada programa.</p>
-                  <div class="lv-card lv-list">
-                    <div class="lv-row"><span class="lv-app a2"><i data-icon="search"></i></span><div><strong>Barra de ferramentas antiga</strong><small>Instalado há 2 anos · 180 MB</small></div><button class="lv-btn danger">Desinstalar</button></div>
-                    <div class="lv-row"><span class="lv-app a1"><i data-icon="game"></i></span><div><strong>Demo de jogo</strong><small>Instalado há 8 meses · 4,2 GB</small></div><button class="lv-btn danger">Desinstalar</button></div>
-                    <div class="lv-row lock"><span class="lv-app a7"><i data-icon="lock"></i></span><div><strong>Componente do Windows</strong><small>Protegido</small></div><button class="lv-btn" disabled>Protegido</button></div>
-                  </div>
-                </section>
-                <!-- Loja -->
+                <!-- Explorar -->
                 <section class="lv-page" data-page="loja">
                   <div class="lv-store-list">
-                    <h3>Loja</h3>
+                    <h3>Explorar</h3>
                     <p class="lv-sub">Apps testados para deixar o Windows do seu jeito.</p>
                     <div class="lv-search"><i data-icon="search"></i><span id="lvQuery"></span><i class="caret"></i></div>
-                    <div class="lv-chips"><span class="on"><i data-icon="explore"></i>Todos</span><span><i data-icon="pill"></i>Ilha dinâmica</span><span><i data-icon="monitor"></i>Barra de tarefas</span><span><i data-icon="wallpaper"></i>Papéis de parede</span></div>
+                    <div class="lv-chips"><span class="on"><i data-icon="explore"></i>Todos</span><span><i data-icon="pill"></i>Ilha dinâmica</span><span><i data-icon="wallpaper"></i>Papéis de parede</span><span><i data-icon="apps"></i>Produtividade</span></div>
                     <div class="lv-grid" id="lvGrid">
                       <button class="lv-card lv-appcard" data-app="ilha"><img src="assets/img/ilha.png" alt="" /><strong>Ilha <em class="seal"><i data-icon="verified"></i>Oficial</em></strong><span>Ilha dinâmica no topo da tela: música, timer e arquivos.</span></button>
-                      <button class="lv-card lv-appcard" data-app="barra"><img src="assets/img/barra.png" alt="" /><strong>Barra <em class="seal"><i data-icon="verified"></i>Oficial</em></strong><span>Barra de tarefas de vidro líquido, toda personalizável.</span></button>
                       <button class="lv-card lv-appcard" data-app="lively"><span class="lv-ico"><i data-icon="wallpaper"></i></span><strong>Lively Wallpaper</strong><span>Papéis de parede animados na área de trabalho.</span></button>
                       <button class="lv-card lv-appcard" data-app="powertoys"><span class="lv-ico"><i data-icon="tuning"></i></span><strong>PowerToys</strong><span>Ferramentas extras para organizar janelas e mais.</span></button>
+                      <button class="lv-card lv-appcard" data-app="flow"><span class="lv-ico"><i data-icon="search"></i></span><strong>Flow Launcher</strong><span>Busca rápida para abrir apps e arquivos.</span></button>
                     </div>
                   </div>
                   <div class="lv-detail" id="lvDetail">
-                    <button class="lv-back" id="lvBack"><i data-icon="arrow"></i>Loja</button>
+                    <button class="lv-back" id="lvBack"><i data-icon="arrow"></i>Explorar</button>
                     <div class="lv-card lv-dhead">
                       <img src="assets/img/ilha.png" alt="" id="lvDIcon" />
                       <div class="lv-dtitle">
                         <h4 id="lvDName">Ilha</h4>
-                        <span class="muted">LuizF13 · <span id="lvDCat">Ilha dinâmica</span></span>
+                        <span class="muted"><span id="lvDDev">LuizF13</span> · <span id="lvDCat">Ilha dinâmica</span></span>
                         <div class="lv-seals"><em class="seal"><i data-icon="verified"></i>Oficial</em><em class="seal open"><i data-icon="code"></i>Código aberto</em></div>
                       </div>
                       <div class="lv-dact">
@@ -281,6 +256,17 @@
                       <div class="lv-step" data-s="2"><i></i>Abrindo o instalador</div>
                     </div>
                     <p class="lv-desc" id="lvDDesc">Música com capa e controles, timer, cronômetro, notas, prateleira de arquivos e envio pelo Wi‑Fi para o celular.</p>
+                  </div>
+                </section>
+                <!-- Biblioteca -->
+                <section class="lv-page" data-page="biblioteca">
+                  <h3>Biblioteca</h3>
+                  <p class="lv-sub">Seus apps, num lugar só.</p>
+                  <div class="lv-lib" id="lvLib">
+                    <div class="lv-card lv-libcard"><img src="assets/img/leve.png" alt="" /><div><strong>Leve</strong><small>Loja de apps</small></div><span class="lv-btn ghosty">Em uso</span></div>
+                    <div class="lv-card lv-libcard new hidden" id="lvLibIlha"><img src="assets/img/ilha.png" alt="" /><div><strong>Ilha</strong><small>Acabou de instalar</small></div><button class="lv-btn primary" id="lvOpenIlha"><i data-icon="play"></i>Abrir</button></div>
+                    <div class="lv-card lv-libcard"><span class="lv-ico"><i data-icon="wallpaper"></i></span><div><strong>Lively Wallpaper</strong><small>Papéis de parede</small></div><button class="lv-btn primary"><i data-icon="play"></i>Abrir</button></div>
+                    <div class="lv-card lv-libcard"><span class="lv-ico"><i data-icon="tuning"></i></span><div><strong>PowerToys</strong><small>Produtividade</small></div><button class="lv-btn primary"><i data-icon="play"></i>Abrir</button></div>
                   </div>
                 </section>
               </div>
@@ -364,102 +350,27 @@
       </div>
     </section>
 
-    <!-- ===================== Barra ===================== -->
-    <section class="app-sec" id="barra" style="--c1: #e5e5e5; --c2: #525252">
-      <div class="wrap app-head">
-        <div class="app-id reveal center">
-          <span class="orb"><span class="ai-loader" aria-hidden="true"><span class="ai-loader-box"></span></span><img src="assets/img/barra.png" alt="" width="56" height="56" /></span>
-          <div><span class="eyebrow">03 · Barra de tarefas</span><h2>Barra</h2></div>
-        </div>
-        <p class="app-lead center reveal" style="--d: 1">Uma barra de tarefas nova, de <strong>vidro líquido</strong>: a borda entorta o papel de parede como uma lente. Barra inteira ou doca flutuante, tudo no lugar que você quiser e com widgets.</p>
-      </div>
+    <!-- ===================== Loja (apps do catálogo do Leve, lidos na hora do GitHub) ===================== -->
+    <section class="store-sec" id="loja">
       <div class="wrap">
-        <div class="app-demo wide reveal" style="--d: 1">
-          <div class="fit-scroll" id="brScroll">
-          <div class="fit" data-w="980" data-h="470" data-min="0.62">
-            <div class="screen br-screen m-dock" id="brScreen">
-              <div class="wall" id="brWall"></div>
-              <div class="br-desk-icons" aria-hidden="true">
-                <span><i data-icon="folder"></i><em>Projetos</em></span>
-                <span><i data-icon="trash"></i><em>Lixeira</em></span>
-              </div>
-              <!-- Painéis que abrem ao clicar -->
-              <div class="br-pop" id="popCal" data-glass="pop">
-                <div class="cal-head"><strong id="calMonth">dezembro de 2026</strong><span id="calToday">domingo, 13</span></div>
-                <div class="cal-grid" id="calGrid"></div>
-              </div>
-              <div class="br-pop" id="popVol" data-glass="pop">
-                <strong class="pop-t">Volume</strong>
-                <div class="mix"><i data-icon="volume"></i><span>Geral</span><div class="mix-bar"><b style="width: 72%"></b></div></div>
-                <div class="mix"><i data-icon="music"></i><span>Música</span><div class="mix-bar"><b style="width: 58%"></b></div></div>
-                <div class="mix"><i data-icon="users"></i><span>Chat de voz</span><div class="mix-bar"><b style="width: 84%"></b></div></div>
-                <div class="mix"><i data-icon="game"></i><span>Jogo</span><div class="mix-bar"><b style="width: 40%"></b></div></div>
-              </div>
-              <div class="br-pop" id="popMedia" data-glass="pop">
-                <div class="pm-top"><span class="cover big c2"></span><div class="pm-meta"><strong>Neon na Chuva</strong><span>Os Satélites</span></div></div>
-                <div class="pm-prog"><span>0:48</span><div class="bar"><span style="width: 28%"></span></div><span>2:51</span></div>
-                <div class="pm-ctl"><i data-icon="prev"></i><i data-icon="pause"></i><i data-icon="next"></i></div>
-              </div>
-              <div class="br-pop" id="popWeather" data-glass="pop">
-                <strong class="pop-t">Clima · São Paulo</strong>
-                <div class="wx-now"><i data-icon="weather"></i><b>27°</b><span>Sol entre nuvens<br />máx. 29° · mín. 19°</span></div>
-                <div class="wx-days"><span>seg<i data-icon="sun"></i>30°</span><span>ter<i data-icon="weather"></i>27°</span><span>qua<i data-icon="drop"></i>22°</span><span>qui<i data-icon="weather"></i>25°</span></div>
-              </div>
-
-              <div class="br-bar" id="brBar">
-                <div class="zone" data-zone="left" data-glass="bar">
-                  <button class="it start" data-tip="Iniciar"><span class="win4"><b></b><b></b><b></b><b></b></span></button>
-                  <button class="it wide search" data-tip="Pesquisar"><i data-icon="search"></i><span>Pesquisar</span></button>
-                  <button class="it" data-pop="popWeather" data-tip="Clima"><i data-icon="weather"></i><span class="t">27°</span></button>
-                </div>
-                <div class="zone" data-zone="center" data-glass="bar" id="brApps">
-                  <button class="it app on" data-tip="Leve"><img src="assets/img/leve.png" alt="" /></button>
-                  <button class="it app on" data-tip="Ilha"><img src="assets/img/ilha.png" alt="" /></button>
-                  <button class="it app" data-tip="Barra"><img src="assets/img/barra.png" alt="" /></button>
-                  <button class="it app" data-tip="Arquivos"><span class="gi g1"><i data-icon="folder"></i></span></button>
-                  <button class="it app on" data-tip="Navegador"><span class="gi g2"><i data-icon="search"></i></span></button>
-                  <button class="it app" data-tip="Música"><span class="gi g3"><i data-icon="music"></i></span></button>
-                  <button class="it app" data-tip="Jogos"><span class="gi g4"><i data-icon="game"></i></span></button>
-                </div>
-                <div class="zone" data-zone="right" data-glass="bar">
-                  <button class="it media" data-pop="popMedia" data-tip="Música tocando"><span class="cover c2"></span></button>
-                  <button class="it" data-tip="Processador e memória"><i data-icon="cpu"></i><span class="t" id="brCpu">18%</span></button>
-                  <button class="it tray" data-pop="popVol" data-tip="Volume e rede"><i data-icon="wifi"></i><i data-icon="volume"></i><i data-icon="battery"></i></button>
-                  <button class="it clock" data-pop="popCal" data-tip="Relógio e calendário"><span><b id="brTime">14:32</b><small id="brDate">13/12/2026</small></span></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          </div>
-          <div class="br-controls">
-            <div class="seg" id="brMode" role="tablist" aria-label="Formato">
-              <button data-mode="dock" class="on"><i data-icon="layers"></i>Doca</button>
-              <button data-mode="full"><i data-icon="monitor"></i>Barra inteira</button>
-            </div>
-            <div class="seg" id="brStyle" role="tablist" aria-label="Estilo do vidro">
-              <button data-style="liquid" class="on">Líquido</button>
-              <button data-style="clear">Claro</button>
-              <button data-style="dark">Escuro</button>
-              <button data-style="color">Colorido</button>
-            </div>
-            <label class="range"><span>Refração</span><input type="range" min="0" max="100" value="70" id="brRefr" /></label>
-            <label class="range"><span>Desfoque</span><input type="range" min="0" max="20" value="4" id="brBlur" /></label>
-          </div>
-          <p class="demo-hint"><i data-icon="magic"></i><span class="for-mouse">Passe o mouse nos ícones (lupa da doca) e clique no relógio, no volume, no clima ou na música.</span><span class="for-touch">Arraste para o lado para ver a barra toda e toque no relógio, no volume, no clima ou na música.</span></p>
+        <div class="sec-head reveal">
+          <span class="eyebrow"><i data-icon="shop"></i>Loja do Leve</span>
+          <h2>Apps prontos para instalar.</h2>
+          <p>Esta é a lista da loja do Leve, que se atualiza sozinha. No Leve, cada um instala com um clique, direto do site oficial.</p>
         </div>
-
-        <ul class="feats grid3 reveal" style="--d: 1">
-          <li><i data-icon="drop"></i><div><strong>Vidro de verdade</strong><span>Cinco estilos: líquido, claro, escuro, colorido e sólido. Cor, desfoque, refração e brilho ajustáveis.</span></div></li>
-          <li><i data-icon="layers"></i><div><strong>Barra inteira ou doca</strong><span>De ponta a ponta como a do Windows, ou pílulas soltas com lupa nos ícones.</span></div></li>
-          <li><i data-icon="widget"></i><div><strong>Tudo onde você quiser</strong><span>Arraste cada item para a esquerda, o centro ou a direita.</span></div></li>
-          <li><i data-icon="weather"></i><div><strong>Widgets</strong><span>Música tocando, processador e memória, clima e lixeira.</span></div></li>
-          <li><i data-icon="calendar"></i><div><strong>Cantos do sistema</strong><span>Relógio com calendário, volume por app, rede e bateria.</span></div></li>
-          <li><i data-icon="shield"></i><div><strong>A barra do Windows sempre volta</strong><span>Ao fechar, travar ou desinstalar, em menos de 1 segundo.</span></div></li>
-        </ul>
-        <div class="dl center reveal" style="--d: 2" data-app="barra">
-          <a class="btn primary lg" data-dl href="https://github.com/LuizF13/barra/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar a Barra</span></a>
-          <a class="btn ghost lg" href="https://github.com/LuizF13/barra" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a>
-          <p class="dl-meta" data-dl-meta>Windows 11 · grátis</p>
+        <div class="store-tools reveal">
+          <label class="store-search"><i data-icon="search"></i><input type="search" id="storeQ" placeholder="Buscar apps" autocomplete="off" /></label>
+          <div class="seg scroll" id="storeCats" role="tablist" aria-label="Categorias"></div>
+        </div>
+        <div class="store-grid" id="storeGrid" aria-live="polite">
+          <div class="store-skel"></div><div class="store-skel"></div><div class="store-skel"></div>
+        </div>
+        <div class="store-cta reveal">
+          <img src="assets/img/leve.png" alt="" width="44" height="44" />
+          <div><strong>Instale todos eles pelo Leve</strong><span>Com um clique, conferido e sem anúncio.</span></div>
+          <div class="dl" data-app="leve">
+            <a class="btn primary" data-dl href="https://github.com/LuizF13/leve/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar o Leve</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -470,7 +381,7 @@
         <div class="sec-head reveal">
           <span class="eyebrow"><i data-icon="code"></i>Código aberto</span>
           <h2>Tudo à vista, de verdade.</h2>
-          <p>Os três apps são grátis e de código aberto, com licença <strong>MIT</strong>: qualquer pessoa pode ver como funcionam, estudar, copiar e melhorar. Sem anúncios e sem coleta de dados.</p>
+          <p>Os apps são grátis e de código aberto, com licença <strong>MIT</strong>: qualquer pessoa pode ver como funcionam, estudar, copiar e melhorar. Sem anúncios e sem coleta de dados.</p>
         </div>
         <div class="repos">
           <a class="repo reveal" href="https://github.com/LuizF13/leve" target="_blank" rel="noopener" style="--d: 0">
@@ -482,11 +393,6 @@
             <div class="repo-top"><i data-icon="github"></i><span>LuizF13/<strong>ilha</strong></span><i data-icon="arrowUp" class="go"></i></div>
             <p>Ilha dinâmica no topo da tela.</p>
             <div class="repo-meta"><span><i class="lang"></i>JavaScript</span><span><i data-icon="doc"></i>MIT</span><span data-stars="ilha"><i data-icon="star"></i>—</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/LuizF13/barra" target="_blank" rel="noopener" style="--d: 2">
-            <div class="repo-top"><i data-icon="github"></i><span>LuizF13/<strong>barra</strong></span><i data-icon="arrowUp" class="go"></i></div>
-            <p>Barra de tarefas de vidro líquido.</p>
-            <div class="repo-meta"><span><i class="lang"></i>JavaScript</span><span><i data-icon="doc"></i>MIT</span><span data-stars="barra"><i data-icon="star"></i>—</span></div>
           </a>
         </div>
         <div class="mit reveal">
@@ -511,7 +417,7 @@
         <div class="sec-head reveal">
           <span class="eyebrow"><i data-icon="download"></i>Baixar</span>
           <h2>Grátis. Escolha o seu.</h2>
-          <p>Os botões baixam sempre o instalador mais novo, direto do GitHub. Dica: instale o Leve e pegue a Ilha e a Barra pela loja dele.</p>
+          <p>Os botões baixam sempre o instalador mais novo, direto do GitHub. Dica: instale o Leve e pegue a Ilha (e outros apps) pela loja dele.</p>
         </div>
         <div class="dl-cards">
           <div class="dl-card reveal" data-app="leve" style="--d: 0; --c1: #8ab4ff; --c2: #4b3df5">
@@ -530,14 +436,6 @@
             <small data-dl-meta>Windows 11</small>
             <a class="dl-gh" href="https://github.com/LuizF13/ilha/releases" target="_blank" rel="noopener">Todas as versões</a>
           </div>
-          <div class="dl-card reveal" data-app="barra" style="--d: 2; --c1: #e5e5e5; --c2: #525252">
-            <img src="assets/img/barra.png" alt="" width="64" height="64" />
-            <strong>Barra</strong>
-            <span>Barra de tarefas</span>
-            <a class="btn primary" data-dl href="https://github.com/LuizF13/barra/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar</span></a>
-            <small data-dl-meta>Windows 11</small>
-            <a class="dl-gh" href="https://github.com/LuizF13/barra/releases" target="_blank" rel="noopener">Todas as versões</a>
-          </div>
         </div>
         <ol class="steps reveal">
           <li><b>1</b><div><strong>Baixe</strong><span>Clique em “Baixar” no app que você quer. O instalador vem direto do GitHub.</span></div></li>
@@ -555,10 +453,10 @@
           <h2>Dúvidas comuns</h2>
         </div>
         <div class="faq reveal">
-          <details><summary>É grátis mesmo?<i data-icon="down"></i></summary><p>Sim. Os três apps são grátis, sem anúncios e sem coleta de dados. O código de todos está aberto no GitHub, com licença MIT.</p></details>
+          <details><summary>É grátis mesmo?<i data-icon="down"></i></summary><p>Sim. Os apps são grátis, sem anúncios e sem coleta de dados. O código de todos está aberto no GitHub, com licença MIT.</p></details>
           <details><summary>Funciona em qual Windows?<i data-icon="down"></i></summary><p>Os apps são feitos e testados no Windows 11.</p></details>
-          <details><summary>Preciso do Leve para usar a Ilha ou a Barra?<i data-icon="down"></i></summary><p>Não. Cada app tem o seu instalador. Mas, com o Leve, dá para instalar a Ilha e a Barra pela loja dele com um clique.</p></details>
-          <details><summary>A Barra apaga a barra de tarefas do Windows?<i data-icon="down"></i></summary><p>Não. Ela só esconde a barra do Windows enquanto está ligada. Ao fechar, travar ou desinstalar a Barra, a do Windows volta sozinha, em menos de 1 segundo.</p></details>
+          <details><summary>Preciso do Leve para usar a Ilha?<i data-icon="down"></i></summary><p>Não. Cada app tem o seu instalador. Mas, com o Leve, dá para instalar a Ilha e outros apps pela loja dele com um clique.</p></details>
+          <details><summary>Os apps da loja são seguros?<i data-icon="down"></i></summary><p>A loja só lista apps conhecidos, e o Leve baixa cada um do lugar oficial e confere a impressão digital do arquivo antes de abrir o instalador. Os apps feitos aqui têm o selo “Oficial”.</p></details>
           <details><summary>A Ilha manda meus arquivos para a internet?<i data-icon="down"></i></summary><p>Não. A prateleira guarda só um atalho para o arquivo. O envio para o celular ou para outra Ilha vai direto pela rede Wi‑Fi da sua casa, sem passar pela internet.</p></details>
           <details><summary>Como desinstalar?<i data-icon="down"></i></summary><p>Como qualquer programa: em Configurações do Windows → Apps, ou pela página “Desinstalar” do Leve.</p></details>
         </div>
@@ -574,18 +472,17 @@
           <span class="brand-stack" aria-hidden="true">
             <img src="assets/img/leve.png" alt="" width="26" height="26" />
             <img src="assets/img/ilha.png" alt="" width="26" height="26" />
-            <img src="assets/img/barra.png" alt="" width="26" height="26" />
-          </span>
+            </span>
           <strong>Família Leve</strong>
         </a>
-        <p>Apps grátis e de código aberto para deixar o Windows leve, bonito e do seu jeito.</p>
+        <p>Apps grátis e de código aberto para deixar o Windows bonito e do seu jeito.</p>
         <a class="btn ghost sm" href="https://github.com/LuizF13" target="_blank" rel="noopener"><i data-icon="github"></i>github.com/LuizF13</a>
       </div>
       <div class="foot-col">
         <strong>Apps</strong>
         <a href="#leve">Leve</a>
         <a href="#ilha">Ilha</a>
-        <a href="#barra">Barra</a>
+        <a href="#loja">Loja de apps</a>
         <a href="#baixar">Baixar</a>
         <a href="#perguntas">Perguntas</a>
       </div>
@@ -594,7 +491,6 @@
         <a href="https://github.com/LuizF13" target="_blank" rel="noopener">Perfil LuizF13</a>
         <a href="https://github.com/LuizF13/leve" target="_blank" rel="noopener">Repositório leve</a>
         <a href="https://github.com/LuizF13/ilha" target="_blank" rel="noopener">Repositório ilha</a>
-        <a href="https://github.com/LuizF13/barra" target="_blank" rel="noopener">Repositório barra</a>
       </div>
       <div class="foot-col">
         <strong>Código aberto</strong>
@@ -614,7 +510,6 @@
   <script src="assets/js/site.js"></script>
   <script src="assets/js/leve-demo.js"></script>
   <script src="assets/js/ilha-site.js"></script>
-  <script src="assets/js/glass.js"></script>
-  <script src="assets/js/barra-demo.js"></script>
+  <script src="assets/js/store.js"></script>
 </body>
 </html>
