@@ -98,6 +98,8 @@
   window.addEventListener('message', function (e) {
     var m = e.data || {};
     if (m.from !== 'ilha-demo') return;
+    // Qualquer ilha (a do topo também) que acabou de carregar fica sabendo o idioma do site.
+    if (m.type === 'ready' && e.source) e.source.postMessage({ to: 'ilha-demo', type: 'lang', lang: window.siteLang ? window.siteLang() : 'pt' }, '*');
     var fromMain = main && e.source === main.contentWindow;
     if (!fromMain) return; // a do topo só enfeita
     if (m.type === 'config') paintCfg(m.cfg);
@@ -106,7 +108,7 @@
     if (m.type === 'state') {
       if (m.mode === 'expanded') markTab(m.tab === 'media' ? (lastPick === 'apps' ? 'apps' : 'music') : m.tab);
     }
-    if (m.type === 'ready') { post(main, { type: 'visible', on: vis.get(main) }); post(main, { type: 'lang', lang: window.siteLang ? window.siteLang() : 'pt' }); }
+    if (m.type === 'ready') post(main, { type: 'visible', on: vis.get(main) });
   });
 
   // No celular não existe "tirar o mouse": um toque fora da ilha fecha o cartão.

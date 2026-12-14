@@ -402,7 +402,11 @@
     if (m.type === 'demo') emit('demo');
     if (m.type === 'pet') emit('pet', { out: !!m.out, demo: !!m.demo });
     if (m.type === 'assistant') emit('assistant:go');
-    if (m.type === 'lang') siteLang = m.lang || 'pt';
+    if (m.type === 'lang') {
+      // Idioma do site → idioma da Ilha (a própria Ilha traduz a tela; o 'pt' do site é o 'pt-BR' dela).
+      siteLang = m.lang || 'pt';
+      setCfg({ lang: siteLang === 'pt' ? 'pt-BR' : siteLang });
+    }
   });
   window.ILHA_MOCK = { emit: emit, cfg: cfg, HERO: HERO };
 })();

@@ -21,7 +21,8 @@
   function show(phase, text, heard) {
     clearTimeout(endTimer);
     card.className = 'alert voice ' + phase;
-    $('voText').textContent = text;
+    // A resposta do assistente já vem no idioma certo; os avisos da própria Ilha são traduzidos aqui.
+    $('voText').textContent = phase === 'speak' ? text : (window.I18N && I18N.tr(text)) || text;
     $('voHeard').textContent = heard ? `“${heard}”` : '';
     $('voHeard').classList.toggle('hidden', !heard);
     if (mode !== 'voice') setMode('voice');
@@ -108,10 +109,11 @@
     let { text, heard, calls } = res.data;
     for (const c of calls || []) {
       const err = await doCall(c);
-      if (err) text = err;
+      if (err) text = (window.I18N && I18N.tr(err)) || err;
     }
     show('speak', text, heard);
-    const v = await A.speak(text, ai.voice);
+    // Responde falando só se a pessoa ligou "Responder com voz"; senão, só escrito (mais leve e gasta menos da chave).
+    const v = ai.talk ? await A.speak(text, ai.voice) : { ok: false };
     if (r.my !== run) return;
     if (v.ok && v.data && v.data.pcm) await play(v.data.pcm, v.data.rate);
     else await new Promise((ok) => setTimeout(ok, Math.min(9000, 2200 + text.length * 55))); // sem voz: dá tempo de ler
