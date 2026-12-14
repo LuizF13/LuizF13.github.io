@@ -53,3 +53,31 @@ node scripts/build-wallpaper.js
 ```
 
 Licença MIT (veja `LICENSE.txt`).
+
+## Apoiar o projeto (Pix, cartão) e suporte: arquivo `apoio.json`
+
+O site, a Ilha e o Leve leem o mesmo arquivo: https://luizf13.github.io/apoio.json
+Para mudar, abra `apoio.json` no GitHub (repositório LuizF13.github.io), clique no lápis, edite e clique em "Commit changes".
+
+```json
+{
+  "pix": { "chave": "SUA-CHAVE-ALEATORIA", "nome": "Seu Nome", "cidade": "Sua Cidade" },
+  "links": [
+    { "titulo": "Cartão, PayPal e outras moedas", "descricao": "Pelo Ko-fi", "url": "https://ko-fi.com/seuusuario" }
+  ],
+  "suporte": { "email": "seu-email@exemplo.com", "pagina": "" }
+}
+```
+
+- `pix.chave`: use uma **chave aleatória** (não use CPF nem telefone, porque fica pública). Vazia = o Pix não aparece.
+- `nome`: até 25 letras. `cidade`: até 15 letras.
+- `links`: só endereços que começam com `https://`. Pode ter vários.
+- `suporte.email`: opcional. Sem e-mail, aparece só "Relatar problema" no GitHub.
+- Os apps guardam o arquivo por 10 minutos; o site lê na hora.
+
+## Idiomas
+
+O site está em Português (Brasil), English, Español, Français, Deutsch e Italiano (bandeirinhas no topo).
+O texto em português fica no `index.html`; as traduções ficam em `assets/js/i18n-dict.js`.
+Mudou um texto em português? Mude também a mesma linha no `i18n-dict.js` (senão aquele texto fica em português nos outros idiomas).
+Para testar um idioma: abra o site com `?lang=en` (ou es, fr, de, it, pt) no fim do endereço.

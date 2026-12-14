@@ -74,6 +74,7 @@
         <a href="https://github.com/LuizF13" class="nav-gh-m" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a>
       </nav>
       <div class="nav-actions">
+        <div class="lang-pick" id="langPick"></div>
         <a class="btn ghost sm nav-gh" href="https://github.com/LuizF13" target="_blank" rel="noopener" aria-label="GitHub de LuizF13"><i data-icon="github"></i><span>GitHub</span></a>
         <a class="btn primary sm" href="#baixar"><i data-icon="download"></i>Baixar</a>
         <button class="btn ghost sm icon-only nav-menu" id="navMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><i data-icon="menu"></i></button>
@@ -232,7 +233,7 @@
                     <div class="lv-search"><i data-icon="search"></i><span id="lvQuery"></span><i class="caret"></i></div>
                     <div class="lv-chips"><span class="on"><i data-icon="explore"></i>Todos</span><span><i data-icon="pill"></i>Ilha dinâmica</span><span><i data-icon="wallpaper"></i>Papéis de parede</span><span><i data-icon="apps"></i>Produtividade</span></div>
                     <div class="lv-grid" id="lvGrid">
-                      <button class="lv-card lv-appcard" data-app="ilha"><img src="assets/img/ilha.png" alt="" /><strong>Ilha <em class="seal"><i data-icon="verified"></i>Oficial</em></strong><span>Ilha dinâmica no topo da tela: música, timer e arquivos.</span></button>
+                      <button class="lv-card lv-appcard" data-app="ilha"><img src="assets/img/ilha.png" alt="" /><strong data-i18n-split>Ilha <em class="seal"><i data-icon="verified"></i>Oficial</em></strong><span>Ilha dinâmica no topo da tela: música, timer e arquivos.</span></button>
                       <button class="lv-card lv-appcard" data-app="lively"><img class="lv-logo" src="assets/img/apps/lively.png" alt="" /><strong>Lively Wallpaper</strong><span>Papéis de parede animados na área de trabalho.</span></button>
                       <button class="lv-card lv-appcard" data-app="powertoys"><img class="lv-logo" src="assets/img/apps/powertoys.png" alt="" /><strong>PowerToys</strong><span>Ferramentas extras para organizar janelas e mais.</span></button>
                       <button class="lv-card lv-appcard" data-app="flow"><img class="lv-logo" src="assets/img/apps/flowlauncher.png" alt="" /><strong>Flow Launcher</strong><span>Busca rápida para abrir apps e arquivos.</span></button>
@@ -244,7 +245,7 @@
                       <img src="assets/img/ilha.png" alt="" id="lvDIcon" />
                       <div class="lv-dtitle">
                         <h4 id="lvDName">Ilha</h4>
-                        <span class="muted"><span id="lvDDev">LuizF13</span> · <span id="lvDCat">Ilha dinâmica</span></span>
+                        <span class="muted" data-i18n-split><span id="lvDDev">LuizF13</span> · <span id="lvDCat">Ilha dinâmica</span></span>
                         <div class="lv-seals"><em class="seal"><i data-icon="verified"></i>Oficial</em><em class="seal open"><i data-icon="code"></i>Código aberto</em></div>
                       </div>
                       <div class="lv-dact">
@@ -442,7 +443,7 @@
         <div class="repos">
           <a class="repo reveal" href="https://github.com/LuizF13/leve" target="_blank" rel="noopener" style="--d: 0">
             <div class="repo-top"><i data-icon="github"></i><span>LuizF13/<strong>leve</strong></span><i data-icon="arrowUp" class="go"></i></div>
-            <p>Launcher e otimizador com loja de apps.</p>
+            <p>Launcher com loja de apps.</p>
             <div class="repo-meta"><span><i class="lang"></i>JavaScript</span><span><i data-icon="doc"></i>MIT</span><span data-stars="leve"><i data-icon="star"></i>—</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/LuizF13/ilha" target="_blank" rel="noopener" style="--d: 1">
@@ -479,7 +480,7 @@
           <div class="dl-card reveal" data-app="leve" style="--d: 0; --c1: #8ab4ff; --c2: #4b3df5">
             <img src="assets/img/leve.png" alt="" width="64" height="64" />
             <strong>Leve</strong>
-            <span>Launcher e otimizador</span>
+            <span>Launcher e loja de apps</span>
             <a class="btn primary" data-dl href="https://github.com/LuizF13/leve/releases/latest"><i data-icon="download"></i><span data-dl-label>Baixar</span></a>
             <small data-dl-meta>Windows 11</small>
             <a class="dl-gh" href="https://github.com/LuizF13/leve/releases" target="_blank" rel="noopener">Todas as versões</a>
@@ -519,6 +520,39 @@
         </div>
       </div>
     </section>
+    <!-- ===================== Apoiar o projeto e Suporte (dados em /apoio.json) ===================== -->
+    <section class="help-sec" id="apoiar">
+      <div class="wrap help-grid">
+        <div class="help-card reveal" id="apoioCard">
+          <span class="eyebrow"><i data-icon="heart"></i>Apoiar o projeto</span>
+          <h3>Gostou? Ajude a manter os apps grátis.</h3>
+          <p class="muted-p">Os apps continuam grátis para todo mundo. Se quiser, você pode mandar qualquer valor: é opcional e ajuda muito.</p>
+          <div class="pix hidden" id="pixBox">
+            <div class="pix-qr" id="pixQr" aria-label="QR code do Pix"></div>
+            <div class="pix-info">
+              <strong><i data-icon="qr"></i>Pix</strong>
+              <span>Abra o app do seu banco, escolha <b>Pix → Ler QR code</b> ou use o <b>Pix copia e cola</b>.</span>
+              <div class="pix-code"><input id="pixCode" readonly aria-label="Pix copia e cola" /><button class="btn primary sm" id="pixCopy" type="button"><i data-icon="doc"></i><span>Copiar</span></button></div>
+            </div>
+          </div>
+          <div class="pay-links" id="payLinks"></div>
+          <p class="soon" id="apoioSoon"><i data-icon="clock"></i>Em breve: Pix, cartão e outras formas de apoiar.</p>
+        </div>
+        <div class="help-card reveal" style="--d: 1" id="suporte">
+          <span class="eyebrow"><i data-icon="users"></i>Suporte</span>
+          <h3>Precisa de ajuda ou achou um problema?</h3>
+          <p class="muted-p">Conte o que aconteceu, com um print se puder. Cada app tem a sua página de problemas no GitHub.</p>
+          <div class="sup-links">
+            <a class="sup" href="https://github.com/LuizF13/ilha/issues/new" target="_blank" rel="noopener"><img src="assets/img/ilha.png" alt="" width="36" height="36" /><div><strong>Relatar problema na Ilha</strong><span>github.com/LuizF13/ilha</span></div><i data-icon="arrowUp"></i></a>
+            <a class="sup" href="https://github.com/LuizF13/leve/issues/new" target="_blank" rel="noopener"><img src="assets/img/leve.png" alt="" width="36" height="36" /><div><strong>Relatar problema no Leve</strong><span>github.com/LuizF13/leve</span></div><i data-icon="arrowUp"></i></a>
+            <a class="sup hidden" id="supEmail" href="#"><span class="sup-ico"><i data-icon="send"></i></span><div><strong>Mandar um e-mail</strong><span id="supEmailTxt"></span></div><i data-icon="arrowUp"></i></a>
+            <a class="sup hidden" id="supPage" href="#" target="_blank" rel="noopener"><span class="sup-ico"><i data-icon="doc"></i></span><div><strong>Página de ajuda</strong><span id="supPageTxt"></span></div><i data-icon="arrowUp"></i></a>
+          </div>
+          <p class="muted-p small">Para abrir um relato no GitHub você precisa de uma conta grátis lá.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ===================== Rodapé ===================== -->
@@ -554,19 +588,24 @@
         <a href="LICENSE.txt">Licença MIT</a>
         <a href="#codigo">Como funciona a licença</a>
         <a href="https://github.com/LuizF13/leve/releases" target="_blank" rel="noopener">Novidades (Releases)</a>
+        <a href="#apoiar">Apoiar o projeto</a>
+        <a href="#suporte">Suporte</a>
       </div>
     </div>
     <div class="wrap foot-bottom">
-      <span>© <span id="year">2026</span> LuizF13 · Código aberto sob a licença MIT.</span>
+      <span data-i18n-split>© <span id="year">2026</span> LuizF13 · Código aberto sob a licença MIT.</span>
       <span class="credits">Fonte <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> (SIL OFL) · Ícones <a href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener">Solar</a> por 480 Design (CC BY 4.0) · “AI Loader” de <a href="https://uiverse.io/andrew-manzyk/young-walrus-64" target="_blank" rel="noopener">andrew-manzyk</a> no Uiverse.io (MIT)</span>
     </div>
   </footer>
 
   <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n-dict.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/leve-demo.js"></script>
   <script src="assets/js/ilha-site.js"></script>
   <script src="assets/js/store.js"></script>
+  <script src="assets/js/apoio.js"></script>
 </body>
 </html>

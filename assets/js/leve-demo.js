@@ -8,6 +8,7 @@
   var $$ = function (s) { return Array.prototype.slice.call(lv.querySelectorAll(s)); };
   var cursor = $('#lvCursor');
   var reduce = window.SITE && window.SITE.reduce;
+  var T = function (x) { return window.t ? window.t(x) : x; };
 
   // ---------- Páginas ----------
   function go(page) {
@@ -17,7 +18,8 @@
   $$('.lv-nav').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.page); if (b.dataset.page === 'loja') closeDetail(); }); });
   // Saudação conforme a hora.
   var h = new Date().getHours();
-  $('.lv-page[data-page="inicio"] h3').textContent = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  var greet = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  $('.lv-page[data-page="inicio"] h3').textContent = greet;
 
   // ---------- Loja ----------
   var APPS = {
@@ -40,9 +42,9 @@
     head.replaceChild(icon, head.firstElementChild);
     $('#lvDName').textContent = a.name;
     $('#lvDDev').textContent = a.dev;
-    $('#lvDCat').textContent = a.cat;
+    $('#lvDCat').textContent = T(a.cat);
     $('.lv-seals .seal:not(.open)').style.display = a.official ? '' : 'none';
-    $('#lvDDesc').textContent = a.desc;
+    $('#lvDDesc').textContent = T(a.desc);
     resetInstall(a);
     if (id === 'ilha' && ilhaInstalled) setOpen();
     store.classList.add('detail');
@@ -53,7 +55,7 @@
     a = a || APPS[current];
     installBtn.className = 'lv-btn primary big';
     installBtn.disabled = false;
-    installBtn.innerHTML = '<i data-icon="download"></i>Instalar' + (a.size ? ' · ' + a.size : '');
+    installBtn.innerHTML = '<i data-icon="download"></i>' + T('Instalar') + (a.size ? ' · ' + a.size : '');
     window.fillIcons(installBtn);
     steps.classList.remove('on');
     $$('.lv-step').forEach(function (s) { s.className = 'lv-step'; });
@@ -62,7 +64,7 @@
   function setOpen() {
     installBtn.disabled = false;
     installBtn.className = 'lv-btn big ok';
-    installBtn.innerHTML = '<i data-icon="check"></i>Abrir';
+    installBtn.innerHTML = '<i data-icon="check"></i>' + T('Abrir');
     window.fillIcons(installBtn);
   }
   $$('.lv-appcard').forEach(function (c) { c.addEventListener('click', function () { openApp(c.dataset.app); }); });
@@ -72,7 +74,7 @@
     if (installBtn.disabled) return;
     if (installBtn.classList.contains('ok')) { go('biblioteca'); return; }
     installBtn.disabled = true;
-    installBtn.textContent = 'Instalando…';
+    installBtn.textContent = T('Instalando…');
     steps.classList.add('on');
     var st = $$('.lv-step');
     st[0].className = 'lv-step run';
@@ -94,8 +96,8 @@
   });
   $('#lvOpenIlha').addEventListener('click', function () {
     var b = $('#lvOpenIlha');
-    b.innerHTML = 'Abrindo…';
-    setTimeout(function () { b.innerHTML = '<i data-icon="play"></i>Abrir'; window.fillIcons(b); }, 1400);
+    b.innerHTML = T('Abrindo…');
+    setTimeout(function () { b.innerHTML = '<i data-icon="play"></i>' + T('Abrir'); window.fillIcons(b); }, 1400);
   });
   // Busca: deixa claro o que combina com o texto.
   function setQuery(q) {

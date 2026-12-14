@@ -4,6 +4,8 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var T = function (x) { return window.t ? window.t(x) : x; };
+  var LOC = function () { return window.siteLocale ? window.siteLocale() : 'pt-BR'; };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.SITE = { reduce: reduce };
 
@@ -92,7 +94,7 @@
   // Se a API falhar, os botões continuam levando para a página "Releases → Latest" do app.
   var CACHE_MIN = 10;
   function fmtMB(b) { return Math.round(b / 1048576) + ' MB'; }
-  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch (e) { return ''; } }
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(LOC()); } catch (e) { return ''; } }
   function getJSON(url, key) {
     try {
       var c = JSON.parse(localStorage.getItem(key) || 'null');
@@ -118,13 +120,19 @@
       applyRelease(id, info);
     }).catch(function () { /* fica o link para Releases → Latest */ });
     getJSON('https://api.github.com/repos/' + app.repo, 'repo:' + app.repo).then(function (r) {
-      $$('[data-stars="' + id + '"]').forEach(function (el) {
-        var n = r.stargazers_count || 0;
-        el.innerHTML = '<i data-icon="star"></i>' + (n ? n + (n === 1 ? ' estrela' : ' estrelas') : 'Dê uma estrela');
-        window.fillIcons(el);
-      });
+      STARS[id] = r.stargazers_count || 0;
+      paintStars(id);
     }).catch(function () {});
   });
+  var STARS = {};
+  function paintStars(id) {
+    var n = STARS[id];
+    if (n == null) return;
+    $$('[data-stars="' + id + '"]').forEach(function (el) {
+        el.innerHTML = '<i data-icon="star"></i>' + (n ? n + ' ' + T(n === 1 ? 'estrela' : 'estrelas') : T('Dê uma estrela'));
+        window.fillIcons(el);
+    });
+  }
 
   function applyRelease(id, info) {
     var app = window.APPS[id];
@@ -132,12 +140,12 @@
     $$('[data-app="' + id + '"]').forEach(function (box) {
       $$('[data-dl]', box).forEach(function (a) { a.href = info.url; a.removeAttribute('target'); });
       $$('[data-dl-label]', box).forEach(function (s) {
-        s.innerHTML = (box.classList.contains('dl-card') ? 'Baixar' : 'Baixar ' + app.artigo + ' ' + app.nome) + ' <span class="v">v' + info.version + '</span>';
+        s.innerHTML = T(box.classList.contains('dl-card') ? 'Baixar' : 'Baixar ' + app.artigo + ' ' + app.nome) + ' <span class="v">v' + info.version + '</span>';
       });
       $$('[data-dl-meta]', box).forEach(function (m) {
         var parts = ['Windows 11'];
         if (info.size) parts.push(fmtMB(info.size));
-        if (info.date) parts.push('atualizado em ' + fmtDate(info.date));
+        if (info.date) parts.push(T('atualizado em') + ' ' + fmtDate(info.date));
         m.textContent = parts.join(' · ');
       });
     });
@@ -155,25 +163,25 @@
     var sec = $('#lancamento');
     sec.classList.remove('hidden');
     $('#navLaunch').classList.remove('hidden');
-    $('#launchEyebrow').textContent = L.etiqueta || 'Prévia de lançamento';
-    $('#launchDate').textContent = target.toLocaleString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    $('#launchEyebrow').textContent = T(L.etiqueta || 'Prévia de lançamento');
+    $('#launchDate').textContent = target.toLocaleString(LOC(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     var app = window.APPS[L.app] || window.APPS.leve;
     var btn = $('#launchBtn');
     var left = target - Date.now();
     if (left <= 0) {
-      $('#launchTitle').textContent = L.tituloDepois || 'Já chegou!';
-      $('#launchText').textContent = L.textoDepois || '';
+      $('#launchTitle').textContent = T(L.tituloDepois || 'Já chegou!');
+      $('#launchText').textContent = T(L.textoDepois || '');
       $('#countdown').classList.add('hidden');
       var rel = window.RELEASES[L.app];
       btn.href = rel ? rel.url : 'https://github.com/' + app.repo + '/releases/latest';
       btn.removeAttribute('target');
-      btn.innerHTML = '<i data-icon="download"></i>Baixar ' + app.artigo + ' ' + app.nome + (rel ? ' <span class="v">v' + rel.version + '</span>' : '');
+      btn.innerHTML = '<i data-icon="download"></i>' + T('Baixar ' + app.artigo + ' ' + app.nome) + (rel ? ' <span class="v">v' + rel.version + '</span>' : '');
       window.fillIcons(btn);
       clearInterval(launchTimer);
       return;
     }
-    $('#launchTitle').textContent = L.titulo || '';
-    $('#launchText').textContent = L.texto || '';
+    $('#launchTitle').textContent = T(L.titulo || '');
+    $('#launchText').textContent = T(L.texto || '');
     btn.href = 'https://github.com/' + app.repo + '/releases';
     btn.target = '_blank'; btn.rel = 'noopener';
     var s = Math.floor(left / 1000);
@@ -185,4 +193,11 @@
     });
   }
   if (L.mostrar && target && !isNaN(target)) { launchRefresh(); launchTimer = setInterval(launchRefresh, 1000); }
+
+  // Trocou o idioma: refaz o que foi montado na hora.
+  document.addEventListener('langchange', function () {
+    Object.keys(window.RELEASES).forEach(function (id) { applyRelease(id, window.RELEASES[id]); });
+    Object.keys(STARS).forEach(paintStars);
+    if (L.mostrar && target && !isNaN(target)) launchRefresh();
+  });
 })();

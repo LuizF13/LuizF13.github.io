@@ -27,3 +27,4 @@ Partes de terceiros usadas no site:
 - Ícones Solar (480 Design), licença CC BY 4.0.
 - "AI Loader" de andrew-manzyk (Uiverse.io), licença MIT, Copyright (c) andrew-manzyk.
 - Marca do GitHub (Octicons "mark-github"), licença MIT.
+- "qrcode" (node-qrcode, de soldair), licença MIT: assets/js/vendor/qrcode.js (QR do Pix).

@@ -4,6 +4,7 @@
   var main = document.getElementById('ilFrame');
   var hero = document.getElementById('heroIsland');
   var reduce = window.SITE && window.SITE.reduce;
+  var T = function (x) { return window.t ? window.t(x) : x; };
   function post(frame, msg) {
     if (!frame || !frame.contentWindow) return;
     msg.to = 'ilha-demo';
@@ -85,12 +86,13 @@
     window.whenVisible(main, function (v) { if (v) activity(); else { clearTimeout(idleT); if (petOut) pet(false); } });
   }
 
+  document.addEventListener('langchange', function () { if (curCfg && curCfg.dock) paintCfg(curCfg); });
   function paintCfg(c) {
     curCfg = c;
     $$('#ilThemes button').forEach(function (b) { b.classList.toggle('on', b.dataset.theme === (c.theme || 'blue')); });
     $('#ilArt').checked = c.artColors !== false;
     $('#ilGlow').checked = c.fx === 'both';
-    $('#ilDock span').textContent = c.dock === 'top' ? 'Soltar do topo' : 'Grudar no topo';
+    $('#ilDock span').textContent = T(c.dock === 'top' ? 'Soltar do topo' : 'Grudar no topo');
   }
 
   window.addEventListener('message', function (e) {
@@ -99,12 +101,12 @@
     var fromMain = main && e.source === main.contentWindow;
     if (!fromMain) return; // a do topo só enfeita
     if (m.type === 'config') paintCfg(m.cfg);
-    if (m.type === 'note') note(m.text);
-    if (m.type === 'settings') note('No PC, isso abre as configurações da Ilha: tamanho, posição, cores e mais.');
+    if (m.type === 'note') note(T(m.text).replace('{x}', m.x || ''));
+    if (m.type === 'settings') note(T('No PC, isso abre as configurações da Ilha: tamanho, posição, cores e mais.'));
     if (m.type === 'state') {
       if (m.mode === 'expanded') markTab(m.tab === 'media' ? (lastPick === 'apps' ? 'apps' : 'music') : m.tab);
     }
-    if (m.type === 'ready') post(main, { type: 'visible', on: vis.get(main) });
+    if (m.type === 'ready') { post(main, { type: 'visible', on: vis.get(main) }); post(main, { type: 'lang', lang: window.siteLang ? window.siteLang() : 'pt' }); }
   });
 
   // No celular não existe "tirar o mouse": um toque fora da ilha fecha o cartão.

@@ -209,14 +209,32 @@
   }
 
   // ---------- Conversas de exemplo do assistente ----------
-  var convI = 0;
-  var CONVERSA = [
-    function () { return { heard: 'Pipo, coloca um timer de 5 minutos', text: 'Pronto! Timer de 5 minutos começando agora.', calls: [{ name: 'set_timer', args: { seconds: 300 } }] }; },
-    function () { return { heard: 'Pula essa música', text: 'Feito, passei para a próxima.', calls: [{ name: 'media_control', args: { action: 'next' } }] }; },
-    function () { return { heard: 'Anota aí: comprar pão amanhã cedo', text: 'Anotei nas suas notas: comprar pão amanhã cedo.', calls: [{ name: 'add_note', args: { text: 'Comprar pão amanhã cedo' } }] }; },
-    function () { var d = new Date(); return { heard: 'Que horas são?', text: 'Agora são ' + d.getHours() + ' e ' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes() + '.', calls: [] }; },
-    function () { return { heard: 'Abre o Discord', text: 'Abrindo o Discord para você.', calls: [{ name: 'open_app', args: { name: 'Discord' } }] }; }
+  // Cada conversa: [o que a pessoa disse, a resposta, a anotação (quando tem)], em cada idioma do site.
+  var convI = 0, siteLang = 'pt';
+  var FALAS = {
+    pt: [['Pipo, coloca um timer de 5 minutos', 'Pronto! Timer de 5 minutos começando agora.'], ['Pula essa música', 'Feito, passei para a próxima.'], ['Anota aí: comprar pão amanhã cedo', 'Anotei nas suas notas: comprar pão amanhã cedo.', 'Comprar pão amanhã cedo'], ['Que horas são?', 'Agora são {h}.'], ['Abre o Discord', 'Abrindo o Discord para você.']],
+    en: [['Pipo, set a 5 minute timer', 'Done! 5 minute timer starting now.'], ['Skip this song', 'Done, skipped to the next one.'], ['Take a note: buy bread tomorrow morning', 'Added to your notes: buy bread tomorrow morning.', 'Buy bread tomorrow morning'], ['What time is it?', 'It is {h} now.'], ['Open Discord', 'Opening Discord for you.']],
+    es: [['Pipo, pon un temporizador de 5 minutos', '¡Listo! Temporizador de 5 minutos empezando ahora.'], ['Salta esta canción', 'Hecho, pasé a la siguiente.'], ['Apunta: comprar pan mañana temprano', 'Lo anoté en tus notas: comprar pan mañana temprano.', 'Comprar pan mañana temprano'], ['¿Qué hora es?', 'Son las {h}.'], ['Abre Discord', 'Abriendo Discord para ti.']],
+    fr: [['Pipo, mets un minuteur de 5 minutes', 'C’est fait ! Minuteur de 5 minutes lancé.'], ['Passe cette chanson', 'C’est fait, je suis passé à la suivante.'], ['Note : acheter du pain demain matin', 'C’est noté : acheter du pain demain matin.', 'Acheter du pain demain matin'], ['Quelle heure est-il ?', 'Il est {h}.'], ['Ouvre Discord', 'J’ouvre Discord pour toi.']],
+    de: [['Pipo, stell einen Timer auf 5 Minuten', 'Erledigt! Der 5-Minuten-Timer läuft.'], ['Überspring diesen Song', 'Erledigt, nächster Song.'], ['Notiere: morgen früh Brot kaufen', 'Notiert: morgen früh Brot kaufen.', 'Morgen früh Brot kaufen'], ['Wie spät ist es?', 'Es ist {h} Uhr.'], ['Öffne Discord', 'Ich öffne Discord für dich.']],
+    it: [['Pipo, metti un timer di 5 minuti', 'Fatto! Timer di 5 minuti avviato.'], ['Salta questa canzone', 'Fatto, sono passato alla prossima.'], ['Annota: comprare il pane domani mattina', 'Annotato: comprare il pane domani mattina.', 'Comprare il pane domani mattina'], ['Che ore sono?', 'Sono le {h}.'], ['Apri Discord', 'Apro Discord per te.']]
+  };
+  var CALLS = [
+    [{ name: 'set_timer', args: { seconds: 300 } }],
+    [{ name: 'media_control', args: { action: 'next' } }],
+    [{ name: 'add_note', args: { text: '' } }],
+    [],
+    [{ name: 'open_app', args: { name: 'Discord' } }]
   ];
+  var CONVERSA = CALLS.map(function (calls, i) {
+    return function () {
+      var f = (FALAS[siteLang] || FALAS.pt)[i], d = new Date();
+      var h = d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
+      var c = JSON.parse(JSON.stringify(calls));
+      if (f[2] && c[0]) c[0].args.text = f[2];
+      return { heard: f[0], text: f[1].replace('{h}', h), calls: c };
+    };
+  });
 
   // ---------- Configurações ----------
   var cfg = { theme: 'blue', fx: 'inside', artColors: true, timerSound: false, hoverExpand: true, offsetY: 10, dock: 'float', hpos: 'center', player: 'auto', showSeconds: false };
@@ -252,8 +270,8 @@
       speak: function () { return ok(null); }, // sem voz: o cartão só mostra o texto
       tryNow: function () { emit('assistant:go'); },
       keyPage: function () { return ok(); },
-      openSite: function (url) { toParent({ type: 'note', text: 'No PC, o Pipo abriria ' + url + '.' }); return ok(); },
-      openApp: function (name) { toParent({ type: 'note', text: 'No PC, o Pipo abriria o ' + name + '.' }); return ok(); },
+      openSite: function (url) { toParent({ type: 'note', text: 'No PC, o Pipo abriria {x}.', x: url }); return ok(); },
+      openApp: function (name) { toParent({ type: 'note', text: 'No PC, o Pipo abriria o {x}.', x: name }); return ok(); },
       onGo: function (fn) { on('assistant:go', fn); },
       on: function (fn) { on('assistant', fn); }
     },
@@ -335,7 +353,7 @@
         if (/spotify/i.test(exe)) return ok(svgIcon('#121212', brandInner('spotify'), '#1ED760'));
         return ok(null);
       },
-      focusApp: function (name) { toParent({ type: 'note', text: 'No PC, isso traz o ' + (name === 'claude' ? 'Claude' : name.charAt(0).toUpperCase() + name.slice(1)) + ' para a frente.' }); return ok(); }
+      focusApp: function (name) { toParent({ type: 'note', text: 'No PC, isso traz o {x} para a frente.', x: name.charAt(0).toUpperCase() + name.slice(1) }); return ok(); }
     },
     config: { get: function () { return ok(Object.assign({}, cfg)); }, set: function (p) { setCfg(p); return ok(); }, on: function (fn) { on('config', fn); } },
     shelf: {
@@ -363,7 +381,7 @@
         return p;
       }
     },
-    timerDone: function (label) { toParent({ type: 'note', text: label + ' (no PC, chega uma notificação; aqui no site fica sem som).' }); },
+    timerDone: function () { toParent({ type: 'note', text: 'O timer terminou. No PC chega uma notificação; aqui no site fica sem som.' }); },
     settings: { open: function () { toParent({ type: 'settings' }); }, close: function () {}, minimize: function () {} },
     update: { get: function () { return ok({ state: 'idle' }); }, check: function () { return ok(); }, install: function () {}, on: function () {} }
   };
@@ -384,6 +402,7 @@
     if (m.type === 'demo') emit('demo');
     if (m.type === 'pet') emit('pet', { out: !!m.out, demo: !!m.demo });
     if (m.type === 'assistant') emit('assistant:go');
+    if (m.type === 'lang') siteLang = m.lang || 'pt';
   });
   window.ILHA_MOCK = { emit: emit, cfg: cfg, HERO: HERO };
 })();
