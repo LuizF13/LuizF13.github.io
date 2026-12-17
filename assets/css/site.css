@@ -772,3 +772,11 @@ kbd { display: inline-block; font: 600 0.82em/1 var(--font); padding: 4px 7px; b
 @media (max-width: 860px) { .lang-btn .lang-short, .lang-btn i[data-icon] { display: none; } .lang-btn { width: 34px; padding: 0; } }
 .brand strong { white-space: nowrap; }
 @media (max-width: 430px) { .nav .brand strong { display: none; } }
+
+/* Destaque de datas especiais (Natal / Ano Novo) */
+.season-chip { margin: 18px auto 0; width: fit-content; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow-card); font-size: 14px; font-weight: 500; }
+.season-dot { width: 8px; height: 8px; border-radius: 50%; background: #dc2626; box-shadow: 14px 0 0 #16a34a; margin-right: 14px; animation: season-blink 1.6s ease-in-out infinite; }
+.season-chip.newyear .season-dot { background: #eab308; box-shadow: 14px 0 0 #f59e0b; }
+.season-chip button { height: 28px; padding: 0 12px; border-radius: 999px; background: var(--canvas); font-size: 13px; font-weight: 500; transition: background 0.15s; }
+.season-chip button:hover { background: var(--ghost-hover); }
+@keyframes season-blink { 50% { opacity: 0.45; } }

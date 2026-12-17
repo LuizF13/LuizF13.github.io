@@ -929,14 +929,22 @@ function drawNeck() {
   const t = Math.max(0, Math.min(1, 1 - gap / G0));
   const k = liquid.strength;
   wrap.classList.toggle('attached', k > 0.05 && gap >= 0.6 && t > 0);
-  if (gap < 0.6 || t <= 0 || k <= 0.01) { neck.setAttribute('d', ''); return; }
+  // Ainda encostada no topo e presa pela água: a borda continua "sentada" (com as curvinhas).
+  const seated = k > 0.05 && gap < 0.6;
+  if (seated !== liquid.seated) { liquid.seated = seated; wakeContour(120); }
+  const hadGeom = !!liquid.geom;
+  liquid.geom = null;
+  if (gap < 0.6 || t <= 0 || k <= 0.01) { neck.setAttribute('d', ''); if (hadGeom) wakeContour(120); return; }
   const W = r.width;
   const cx = r.left + W / 2;
   const waist = Math.max(0, W * 0.6 * Math.pow(t, 2.1) * k);
-  if (waist < 0.8) { neck.setAttribute('d', ''); return; }
+  if (waist < 0.8) { neck.setAttribute('d', ''); if (hadGeom) wakeContour(120); return; }
   const topW = waist + (gap * 1.5 + 12 * t) * k;           // abre na borda, como a superfície da água
   const botW = Math.min(W - 26, waist + (22 * t + 6) * k);  // abre de leve ao encontrar a ilha
   const h = gap + 3;
+  // A borda colorida acompanha a ponte (sobe pelos lados da água até o topo), não só a pílula.
+  liquid.geom = { cx, topW, waist, botW, h, top: r.top };
+  wakeContour(120);
   const L = (x) => (cx - x / 2).toFixed(2);
   const R = (x) => (cx + x / 2).toFixed(2);
   neck.setAttribute('d',
@@ -948,7 +956,7 @@ function drawNeck() {
 function liquidLoop() {
   drawNeck();
   if (liquid.attach || liquid.strength > 0.01 || performance.now() < liquid.until) liquid.raf = requestAnimationFrame(liquidLoop);
-  else { liquid.raf = 0; neck.setAttribute('d', ''); wrap.classList.remove('attached'); }
+  else { liquid.raf = 0; neck.setAttribute('d', ''); wrap.classList.remove('attached'); liquid.geom = null; liquid.seated = false; wakeContour(120); }
 }
 function wakeLiquid(ms = 700) {
   liquid.until = performance.now() + ms;
@@ -1038,10 +1046,29 @@ function contourPath() {
   const h = wrap.offsetHeight;
   if (!w || !h) return '';
   const cs = getComputedStyle(island);
-  const docked = wrap.classList.contains('docked');
+  const docked = wrap.classList.contains('docked') || liquid.seated;
   const r = Math.min(parseFloat(cs.borderBottomLeftRadius) || 18, h / 2, w / 2);
   const o = 12; // o SVG começa 12 px à esquerda da ilha (espaço dos ombros)
   const L = o + 0.4, R = o + w - 0.4, B = h - 0.4;
+  const g = liquid.geom;
+  if (g && !docked) {
+    // Presa pela ponte de água: o traço desce por um lado da ponte, contorna a pílula e sobe pelo
+    // outro lado (sem linha no teto), como uma coisa só.
+    const wr = wrap.getBoundingClientRect();
+    const X = (x) => (x - wr.left + o).toFixed(2);
+    const Y = (y) => (y - wr.top).toFixed(2);
+    const NL = (x) => g.cx - x / 2, NR = (x) => g.cx + x / 2;
+    const mid = g.topW * 0.55 + g.waist * 0.45;
+    const T = 0.4;
+    const rt = Math.min(parseFloat(cs.borderTopLeftRadius) || r, h / 2, w / 2);
+    const jl = Math.max(L + rt, Math.min(+X(NL(g.botW)), R - rt)), jr = Math.max(L + rt, Math.min(+X(NR(g.botW)), R - rt));
+    return `M ${X(NL(g.topW))} ${Y(0)} C ${X(NL(mid))} ${Y(0)} ${X(NL(g.waist))} ${Y(g.h * 0.22)} ${X(NL(g.waist))} ${Y(g.h * 0.5)} ` +
+      `C ${X(NL(g.waist))} ${Y(g.h * 0.78)} ${jl} ${Y(g.top * 0.8)} ${jl} ${T} ` +
+      `L ${L + rt} ${T} A ${rt} ${rt} 0 0 0 ${L} ${T + rt} L ${L} ${B - r} A ${r} ${r} 0 0 0 ${L + r} ${B} ` +
+      `L ${R - r} ${B} A ${r} ${r} 0 0 0 ${R} ${B - r} L ${R} ${T + rt} A ${rt} ${rt} 0 0 0 ${R - rt} ${T} L ${jr} ${T} ` +
+      `C ${jr} ${Y(g.top * 0.8)} ${X(NR(g.waist))} ${Y(g.h * 0.78)} ${X(NR(g.waist))} ${Y(g.h * 0.5)} ` +
+      `C ${X(NR(g.waist))} ${Y(g.h * 0.22)} ${X(NR(mid))} ${Y(0)} ${X(NR(g.topW))} ${Y(0)}`;
+  }
   if (docked) {
     const S = 12; // raio das curvinhas dos ombros
     return `M ${o - S} 0 A ${S} ${S} 0 0 1 ${L} ${S} L ${L} ${B - r} A ${r} ${r} 0 0 0 ${L + r} ${B} L ${R - r} ${B} A ${r} ${r} 0 0 0 ${R} ${B - r} L ${R} ${S} A ${S} ${S} 0 0 1 ${o + w + S} 0`;
@@ -1618,6 +1645,7 @@ async function applyConfig(c) {
   const fx = cfg.fx || (cfg.glow === false ? 'off' : 'inside');
   wrap.classList.toggle('fx-in', fx === 'inside' || fx === 'both');
   wrap.classList.toggle('fx-out', fx === 'both');
+  applySeason();
   lastCompactKey = '';
   render();
   if (drag.active || demo.running) return; // no meio de um arrasto ou da demonstração, a posição é deles
@@ -1635,6 +1663,34 @@ async function applyConfig(c) {
 api.config.on(applyConfig);
 api.config.get().then((r) => { if (r.ok) applyConfig(r.data); });
 
+// ---------- Datas especiais (Natal e Ano Novo) ----------
+// Natal: de 1 a 26 de dezembro. Ano Novo: de 27 de dezembro a 2 de janeiro (na virada, fogos sem parar).
+function seasonFor(d) {
+  const m = d.getMonth() + 1, day = d.getDate();
+  if (m === 12 && day <= 26) return 'christmas';
+  if ((m === 12 && day >= 27) || (m === 1 && day <= 2)) return 'newyear';
+  return '';
+}
+let seasonPreview = '';
+let seasonPreviewTimer = 0;
+function applySeason() {
+  const now = new Date();
+  const s = seasonPreview || (cfg.season === 'off' ? '' : seasonFor(now));
+  const root = document.documentElement;
+  if ((root.dataset.season || '') !== s) {
+    if (s) root.dataset.season = s; else delete root.dataset.season;
+    if (api.diag) api.diag('data especial', s || 'nenhuma');
+  }
+  const midnight = now.getMonth() === 0 && now.getDate() === 1 && now.getHours() === 0 && now.getMinutes() < 2;
+  root.classList.toggle('season-party', s === 'newyear' && (midnight || seasonPreview === 'newyear'));
+}
+if (api.onSeason) api.onSeason((k) => {
+  seasonPreview = k === 'christmas' || k === 'newyear' ? k : '';
+  clearTimeout(seasonPreviewTimer);
+  if (seasonPreview) seasonPreviewTimer = setTimeout(() => { seasonPreview = ''; applySeason(); }, 15000);
+  applySeason();
+});
+
 // ---------- Relógio geral ----------
 let lastSec = -1;
 function tick() {
@@ -1646,6 +1702,7 @@ function tick() {
   }
   if (sec !== lastSec) {
     lastSec = sec;
+    applySeason();
     renderCompact();
     timerHeartbeat();
     if (mode === 'expanded' && tab === 'media') renderMedia();
@@ -1672,9 +1729,21 @@ if (api.onResync) api.onResync(() => {
 });
 
 // Abertura: o loader aparece onde a ilha vai ficar e se transforma na pílula.
-document.body.classList.add('booting');
+// Quando a ilha se reconstrói (saiu da tela cheia, voltou do bloqueio), não repete a abertura:
+// ela só aparece do jeito normal de quando volta de um jogo.
+const quietStart = new URLSearchParams(location.search).has('volta');
+let booted = false;
+if (quietStart) wrap.classList.add('away');
+else document.body.classList.add('booting');
 function boot() {
+  if (booted) return;
+  booted = true;
   const b = $('boot');
+  if (quietStart) {
+    if (b) b.remove();
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!awayNow) wrap.classList.remove('away'); sendHit(true); }));
+    return;
+  }
   b.style.left = (anchorLeft(pos.hpos, compactSize.w) + compactSize.w / 2) + 'px';
   setTimeout(() => {
     document.body.classList.remove('booting');
@@ -1683,7 +1752,7 @@ function boot() {
     setTimeout(() => b.remove(), 600); // o loader para de animar de vez (não gasta nada depois)
   }, 1500);
 }
-setTimeout(() => { if (document.body.classList.contains('booting')) boot(); }, 4000); // se as configurações demorarem
+setTimeout(boot, 4000); // se as configurações demorarem
 
 applySize();
 renderTimer();

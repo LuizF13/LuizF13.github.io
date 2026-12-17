@@ -150,3 +150,35 @@
     });
   });
 })();
+
+// Datas especiais: no Natal e no Ano Novo a Ilha muda de cara sozinha. Aqui aparece um destaque
+// (só nessas datas) e um botão para ver o outro tema por uns segundos.
+(function () {
+  'use strict';
+  var chip = document.getElementById('seasonChip');
+  var main = document.getElementById('ilFrame');
+  if (!chip || !main) return;
+  var T = function (x) { return window.t ? window.t(x) : x; };
+  function seasonFor(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if (m === 12 && day <= 26) return 'christmas';
+    if ((m === 12 && day >= 27) || (m === 1 && day <= 2)) return 'newyear';
+    return '';
+  }
+  var now = seasonFor(new Date());
+  if (!now) return;
+  var other = now === 'christmas' ? 'newyear' : 'christmas';
+  function paint() {
+    document.getElementById('seasonTxt').textContent = T(now === 'christmas' ? 'Ilha no clima de Natal 🎄' : 'Ilha no clima de Ano Novo 🎆');
+    document.getElementById('seasonOther').textContent = T(other === 'newyear' ? 'Ver Ano Novo' : 'Ver Natal');
+  }
+  chip.classList.remove('hidden');
+  chip.classList.add(now);
+  paint();
+  document.addEventListener('langchange', paint);
+  document.getElementById('seasonOther').addEventListener('click', function () {
+    var demo = document.querySelector('#ilha .app-demo');
+    if (demo) demo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    main.contentWindow.postMessage({ to: 'ilha-demo', type: 'season', season: other }, '*');
+  });
+})();

@@ -11,6 +11,12 @@ window.I18N_DICT = {
   'A Ilha tocando música no topo da tela e a loja do Leve': ['Ilha playing music at the top of the screen and the Leve store', 'Ilha reproduciendo música arriba de la pantalla y la tienda de Leve', 'Ilha jouant de la musique en haut de l’écran et la boutique de Leve', 'Ilha spielt Musik oben am Bildschirm, dazu der Leve-Store', 'Ilha che riproduce musica in cima allo schermo e il negozio di Leve'],
   'Idioma': ['Language', 'Idioma', 'Langue', 'Sprache', 'Lingua'],
 
+  // ---------- Datas especiais ----------
+  'Ilha no clima de Natal 🎄': ['Ilha in the Christmas spirit 🎄', 'Ilha con espíritu navideño 🎄', 'Ilha à l’heure de Noël 🎄', 'Ilha in Weihnachtsstimmung 🎄', 'Ilha in clima natalizio 🎄'],
+  'Ilha no clima de Ano Novo 🎆': ['Ilha in the New Year spirit 🎆', 'Ilha con espíritu de Año Nuevo 🎆', 'Ilha à l’heure du Nouvel An 🎆', 'Ilha in Silvesterstimmung 🎆', 'Ilha in clima di Capodanno 🎆'],
+  'Ver Ano Novo': ['See New Year', 'Ver Año Nuevo', 'Voir le Nouvel An', 'Silvester ansehen', 'Vedi Capodanno'],
+  'Ver Natal': ['See Christmas', 'Ver Navidad', 'Voir Noël', 'Weihnachten ansehen', 'Vedi Natale'],
+
   // ---------- Menu ----------
   'Pular para o conteúdo': ['Skip to content', 'Saltar al contenido', 'Aller au contenu', 'Zum Inhalt springen', 'Vai al contenuto'],
   'Família Leve': ['Leve Family', 'Familia Leve', 'Famille Leve', 'Leve-Familie', 'Famiglia Leve'],

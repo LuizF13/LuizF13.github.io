@@ -256,6 +256,8 @@
     onAway: function (fn) { on('away', fn); },
     // Bichinho: no PC ele sai quando você fica um tempo sem mexer; no site, quem manda é a página (ilha-site.js).
     onPet: function (fn) { on('pet', fn); },
+    // Datas especiais (Natal, Ano Novo): a própria Ilha escolhe pela data; o site pode mostrar a outra por uns segundos.
+    onSeason: function (fn) { on('season', fn); },
     petDemo: function () { emit('pet', { out: true, demo: true }); },
     // Assistente de voz (Pipo): perguntas e respostas prontas. Nada vai para a internet e nada é falado.
     assistant: {
@@ -402,6 +404,7 @@
     if (m.type === 'demo') emit('demo');
     if (m.type === 'pet') emit('pet', { out: !!m.out, demo: !!m.demo });
     if (m.type === 'assistant') emit('assistant:go');
+    if (m.type === 'season') emit('season', m.season);
     if (m.type === 'lang') {
       // Idioma do site → idioma da Ilha (a própria Ilha traduz a tela; o 'pt' do site é o 'pt-BR' dela).
       siteLang = m.lang || 'pt';
