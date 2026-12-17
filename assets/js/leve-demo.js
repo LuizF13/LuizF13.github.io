@@ -203,6 +203,8 @@
   if (!s) return;
   var nextYear = m === 12 ? d.getFullYear() + 1 : d.getFullYear();
   lv.classList.add('season-' + s);
+  // Gorro de Papai Noel no logo (o mesmo desenho do Leve 1.4.9).
+  if (s === 'christmas') lv.querySelector('.lv-brand').insertAdjacentHTML('afterbegin', '<svg class="lv-hat" viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lvHatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset=".55" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/></linearGradient><radialGradient id="lvHatFur" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dde7"/></radialGradient></defs><path d="M6 30 C7 17 16 7 28 6 C35 5.5 41 9 43 15 C43.8 17.5 42 19 40 17.6 C37.5 15.6 34.5 15 32 16.5 C27 19.5 24.5 25 24 30 Z" fill="url(#lvHatRed)"/><path d="M24 30 C24.5 25 27 19.5 32 16.5 C34.5 15 37.5 15.6 40 17.6 C36 17 31 19 28.5 23.5 C27 26 26.3 28 26 30 Z" fill="#7f1d1d" opacity=".45"/><path d="M11 24 C13 16 19 11 26 9.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="url(#lvHatFur)"><circle cx="7" cy="31" r="5"/><circle cx="13" cy="32" r="5.2"/><circle cx="19.5" cy="31.6" r="5"/><circle cx="25.5" cy="31" r="4.6"/><rect x="5" y="28" width="23" height="8" rx="4"/><circle cx="41.5" cy="19" r="4.6"/><circle cx="44" cy="17" r="2.6"/><circle cx="39.5" cy="21.5" r="2.4"/></g></svg>');
   var lights = document.createElement('div');
   lights.className = 'lv-lights';
   lights.setAttribute('aria-hidden', 'true');

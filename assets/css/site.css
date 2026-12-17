@@ -793,5 +793,4 @@ kbd { display: inline-block; font: 600 0.82em/1 var(--font); padding: 4px 7px; b
 .season-newyear .lv-lights i:nth-child(odd) { background: #fde68a; color: #fde68a; }
 @keyframes lv-twinkle { 50% { opacity: 0.35; box-shadow: none; } }
 .season-christmas .lv-brand { position: relative; }
-.season-christmas .lv-brand::before { content: ""; position: absolute; left: -3px; top: -13px; width: 30px; height: 22px; transform: rotate(-16deg); pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M4 17 C8 6 16 1 25 5 L22 9 C17 7 13 10 11 17Z' fill='%23dc2626'/%3E%3Ccircle cx='25' cy='6' r='3' fill='%23fff'/%3E%3Crect x='2' y='15' width='14' height='5' rx='2.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain; }
+.lv-hat { position: absolute; left: 7px; top: -14px; width: 32px; height: 26px; transform: rotate(-18deg); z-index: 2; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
