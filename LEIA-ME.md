@@ -82,3 +82,10 @@ O site está em Português (Brasil), English, Español, Français, Deutsch e Ita
 O texto em português fica no `index.html`; as traduções ficam em `assets/js/i18n-dict.js`.
 Mudou um texto em português? Mude também a mesma linha no `i18n-dict.js` (senão aquele texto fica em português nos outros idiomas).
 Para testar um idioma: abra o site com `?lang=en` (ou es, fr, de, it, pt) no fim do endereço.
+
+## Seu nome e seus links (topo e rodapé)
+
+Em `assets/js/config.js`:
+- `DONO`: o nome que aparece em "Ideia e direção" (hoje `LuizF13`).
+- `LINKS`: seus links. Para acrescentar um, copie uma linha e troque `tipo`, `nome` e `url` (sempre com `https://`).
+  Tipos com ícone próprio: `discord` e `github`; os outros usam um ícone de link.
