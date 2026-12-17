@@ -61,7 +61,12 @@
       return '<a class="sup" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="sup-ico"><i data-icon="heart"></i></span><div><strong>' +
         esc(t(String(l.titulo || l.title || 'Apoiar').slice(0, 60))) + '</strong><span>' + esc(t(String(l.descricao || '').slice(0, 120))) + '</span></div><i data-icon="arrowUp"></i></a>';
     }).join('');
-    document.getElementById('apoioSoon').classList.toggle('hidden', any);
+    document.getElementById('apoioSoon').classList.add('hidden');
+    // Sem Pix nem links (ou com "apoiar": false), a parte de apoio some do site inteiro; o Suporte fica.
+    var show = any && data.apoiar !== false;
+    box.classList.toggle('hidden', !show);
+    document.getElementById('footApoio').classList.toggle('hidden', !show);
+    document.getElementById('helpGrid').classList.toggle('solo', !show);
 
     var s = data.suporte || {};
     var mail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email || '') ? s.email : '';

@@ -794,3 +794,5 @@ kbd { display: inline-block; font: 600 0.82em/1 var(--font); padding: 4px 7px; b
 @keyframes lv-twinkle { 50% { opacity: 0.35; box-shadow: none; } }
 .season-christmas .lv-brand { position: relative; }
 .lv-hat { position: absolute; left: 7px; top: -14px; width: 32px; height: 26px; transform: rotate(-18deg); z-index: 2; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
+/* Só o Suporte (sem a parte de apoio): um cartão, centralizado */
+.help-grid.solo { grid-template-columns: minmax(0, 640px); justify-content: center; }

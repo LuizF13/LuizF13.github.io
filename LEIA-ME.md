@@ -73,6 +73,7 @@ Para mudar, abra `apoio.json` no GitHub (repositório LuizF13.github.io), clique
 - `nome`: até 25 letras. `cidade`: até 15 letras.
 - `links`: só endereços que começam com `https://`. Pode ter vários.
 - `suporte.email`: opcional. Sem e-mail, aparece só "Relatar problema" no GitHub.
+- Sem Pix e sem links, a parte "Apoiar o projeto" fica escondida no site e nos apps (o Suporte continua). Para esconder mesmo com Pix preenchido, acrescente `"apoiar": false`.
 - Os apps guardam o arquivo por 10 minutos; o site lê na hora.
 
 ## Idiomas
