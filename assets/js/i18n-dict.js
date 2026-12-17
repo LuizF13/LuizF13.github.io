@@ -26,6 +26,10 @@ window.I18N_DICT = {
   'Código aberto sob a licença MIT.': ['Open source under the MIT license.', 'Código abierto bajo la licencia MIT.', 'Open source sous licence MIT.', 'Open Source unter der MIT-Lizenz.', 'Open source con licenza MIT.'],
   'Os apps e este site foram feitos inteiramente com IA (Claude, da Anthropic), a partir da ideia e da direção de {x}. Não é um projeto oficial da Anthropic.': ['The apps and this site were made entirely with AI (Claude, by Anthropic), from the idea and direction of {x}. This is not an official Anthropic project.', 'Las apps y este sitio se hicieron íntegramente con IA (Claude, de Anthropic), a partir de la idea y la dirección de {x}. No es un proyecto oficial de Anthropic.', 'Les apps et ce site ont été entièrement réalisés avec l’IA (Claude, d’Anthropic), à partir de l’idée et sous la direction de {x}. Ce n’est pas un projet officiel d’Anthropic.', 'Die Apps und diese Website wurden vollständig mit KI (Claude von Anthropic) gemacht, nach der Idee und unter der Leitung von {x}. Dies ist kein offizielles Projekt von Anthropic.', 'Le app e questo sito sono stati fatti interamente con l’IA (Claude, di Anthropic), su idea e direzione di {x}. Non è un progetto ufficiale di Anthropic.'],
 
+  'Servidor no Discord': ['Discord server', 'Servidor de Discord', 'Serveur Discord', 'Discord-Server', 'Server Discord'],
+  'Entrar no servidor do Discord': ['Join the Discord server', 'Entrar al servidor de Discord', 'Rejoindre le serveur Discord', 'Dem Discord-Server beitreten', 'Entra nel server Discord'],
+  'Tire dúvidas, dê ideias e acompanhe as novidades.': ['Ask questions, share ideas and follow the news.', 'Resuelve dudas, da ideas y sigue las novedades.', 'Posez vos questions, proposez des idées et suivez les nouveautés.', 'Stell Fragen, teil Ideen und verfolge die Neuigkeiten.', 'Fai domande, proponi idee e segui le novità.'],
+
   // ---------- Menu ----------
   'Pular para o conteúdo': ['Skip to content', 'Saltar al contenido', 'Aller au contenu', 'Zum Inhalt springen', 'Vai al contenuto'],
   'Família Leve': ['Leve Family', 'Familia Leve', 'Famille Leve', 'Leve-Familie', 'Famiglia Leve'],

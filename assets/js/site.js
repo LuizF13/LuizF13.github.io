@@ -209,13 +209,27 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var dono = window.DONO || 'LuizF13';
   var links = (window.LINKS || []).filter(function (l) { return l && /^https:\/\//.test(l.url || ''); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-social]'), function (box) {
-    box.innerHTML = links.map(function (l) {
-      var ic = window.ICONS && window.ICONS[l.tipo] ? l.tipo : 'link';
-      return '<a class="soc soc-' + esc(l.tipo || 'link') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener me"><i data-icon="' + ic + '"></i><span>' + esc(l.nome || l.url.replace(/^https:\/\//, '')) + '</span></a>';
-    }).join('');
-    if (window.fillIcons) window.fillIcons(box);
-  });
+  function renderLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-social]'), function (box) {
+      box.innerHTML = links.map(function (l) {
+        var ic = window.ICONS && window.ICONS[l.tipo] ? l.tipo : 'link';
+        return '<a class="soc soc-' + esc(l.tipo || 'link') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener me"><i data-icon="' + ic + '"></i><span>' + esc(T(l.nome || l.url.replace(/^https:\/\//, ''))) + '</span></a>';
+      }).join('');
+      if (window.fillIcons) window.fillIcons(box);
+    });
+    // Os marcados com suporte: true também entram na parte Suporte.
+    var sup = document.querySelector('#suporte .sup-links');
+    if (sup) {
+      Array.prototype.forEach.call(sup.querySelectorAll('.sup-extra'), function (e) { e.remove(); });
+      links.filter(function (l) { return l.suporte; }).reverse().forEach(function (l) {
+        var ic = window.ICONS && window.ICONS[l.tipo] ? l.tipo : 'link';
+        sup.insertAdjacentHTML('afterbegin', '<a class="sup sup-extra" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="sup-ico soc-ico-' + esc(l.tipo) + '"><i data-icon="' + ic + '"></i></span><div><strong>' + esc(T('Entrar no servidor do Discord')) + '</strong><span>' + esc(T('Tire dúvidas, dê ideias e acompanhe as novidades.')) + '</span></div><i data-icon="arrowUp"></i></a>');
+      });
+      if (window.fillIcons) window.fillIcons(sup);
+    }
+  }
+  renderLinks();
+  document.addEventListener('langchange', renderLinks);
   function paint() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-owner]'), function (el) { el.textContent = dono; });
     var fm = document.getElementById('footMade');
