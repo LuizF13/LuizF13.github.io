@@ -15,6 +15,8 @@ window.I18N_DICT = {
   'Ilha no clima de Natal 🎄': ['Ilha in the Christmas spirit 🎄', 'Ilha con espíritu navideño 🎄', 'Ilha à l’heure de Noël 🎄', 'Ilha in Weihnachtsstimmung 🎄', 'Ilha in clima natalizio 🎄'],
   'Ilha no clima de Ano Novo 🎆': ['Ilha in the New Year spirit 🎆', 'Ilha con espíritu de Año Nuevo 🎆', 'Ilha à l’heure du Nouvel An 🎆', 'Ilha in Silvesterstimmung 🎆', 'Ilha in clima di Capodanno 🎆'],
   'Ver Ano Novo': ['See New Year', 'Ver Año Nuevo', 'Voir le Nouvel An', 'Silvester ansehen', 'Vedi Capodanno'],
+  'Leve no clima de Natal 🎄: luzinhas, neve e gorro de Papai Noel no logo.': ['Leve in the Christmas spirit 🎄: string lights, snow and a Santa hat on the logo.', 'Leve con espíritu navideño 🎄: lucecitas, nieve y gorro de Papá Noel en el logo.', 'Leve à l’heure de Noël 🎄 : guirlande lumineuse, neige et bonnet de père Noël sur le logo.', 'Leve in Weihnachtsstimmung 🎄: Lichterkette, Schnee und Weihnachtsmütze auf dem Logo.', 'Leve in clima natalizio 🎄: lucine, neve e cappello di Babbo Natale sul logo.'],
+  'Leve no clima de Ano Novo 🎆: dourado, confete e contagem para {x}.': ['Leve in the New Year spirit 🎆: gold, confetti and a countdown to {x}.', 'Leve con espíritu de Año Nuevo 🎆: dorado, confeti y cuenta atrás para {x}.', 'Leve à l’heure du Nouvel An 🎆 : doré, confettis et compte à rebours jusqu’à {x}.', 'Leve in Silvesterstimmung 🎆: Gold, Konfetti und Countdown bis {x}.', 'Leve in clima di Capodanno 🎆: oro, coriandoli e conto alla rovescia per il {x}.'],
   'Ver Natal': ['See Christmas', 'Ver Navidad', 'Voir Noël', 'Weihnachten ansehen', 'Vedi Natale'],
 
   // ---------- Menu ----------

@@ -189,3 +189,32 @@
     resumeT = setTimeout(function () { userHere = false; maybeRun(); }, 9000);
   });
 })();
+
+// Datas especiais: como o Leve de verdade, a janela de exemplo ganha luzinhas (e gorro no Natal),
+// e a seção mostra um destaque. Só de 1/12 a 2/1.
+(function () {
+  'use strict';
+  var lv = document.getElementById('lv');
+  var chip = document.getElementById('leveSeason');
+  if (!lv || !chip) return;
+  var T = function (x) { return window.t ? window.t(x) : x; };
+  var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  var s = m === 12 && day <= 26 ? 'christmas' : ((m === 12 && day >= 27) || (m === 1 && day <= 2)) ? 'newyear' : '';
+  if (!s) return;
+  var nextYear = m === 12 ? d.getFullYear() + 1 : d.getFullYear();
+  lv.classList.add('season-' + s);
+  var lights = document.createElement('div');
+  lights.className = 'lv-lights';
+  lights.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < 26; i++) lights.appendChild(document.createElement('i'));
+  lv.querySelector('.lv-main').appendChild(lights);
+  chip.classList.remove('hidden');
+  chip.classList.add(s);
+  function paint() {
+    document.getElementById('leveSeasonTxt').textContent = s === 'christmas'
+      ? T('Leve no clima de Natal 🎄: luzinhas, neve e gorro de Papai Noel no logo.')
+      : T('Leve no clima de Ano Novo 🎆: dourado, confete e contagem para {x}.').replace('{x}', nextYear);
+  }
+  paint();
+  document.addEventListener('langchange', paint);
+})();
