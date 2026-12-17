@@ -201,3 +201,26 @@
     if (L.mostrar && target && !isNaN(target)) launchRefresh();
   });
 })();
+
+// ---------- Quem fez e links do dono (config.js: DONO e LINKS) ----------
+(function () {
+  'use strict';
+  var T = function (x) { return window.t ? window.t(x) : x; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var dono = window.DONO || 'LuizF13';
+  var links = (window.LINKS || []).filter(function (l) { return l && /^https:\/\//.test(l.url || ''); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-social]'), function (box) {
+    box.innerHTML = links.map(function (l) {
+      var ic = window.ICONS && window.ICONS[l.tipo] ? l.tipo : 'link';
+      return '<a class="soc soc-' + esc(l.tipo || 'link') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener me"><i data-icon="' + ic + '"></i><span>' + esc(l.nome || l.url.replace(/^https:\/\//, '')) + '</span></a>';
+    }).join('');
+    if (window.fillIcons) window.fillIcons(box);
+  });
+  function paint() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-owner]'), function (el) { el.textContent = dono; });
+    var fm = document.getElementById('footMade');
+    if (fm) fm.textContent = T('Os apps e este site foram feitos inteiramente com IA (Claude, da Anthropic), a partir da ideia e da direção de {x}. Não é um projeto oficial da Anthropic.').replace('{x}', dono);
+  }
+  paint();
+  document.addEventListener('langchange', paint);
+})();

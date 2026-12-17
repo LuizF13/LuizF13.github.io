@@ -18,7 +18,7 @@ Depois abra http://localhost:5173 no navegador.
 - `assets/js/site.js`: menu, versões mais novas (API do GitHub) e a contagem.
 - `assets/js/leve-demo.js`: a janela do Leve que se usa sozinha.
 - `assets/js/store.js`: a lista de apps da loja, lida na hora de `LuizF13/leve/catalog/catalog.json` (cópia de reserva em `assets/catalog.json`).
-- `scripts/build-og.js`: gera `assets/img/og.png`, a imagem que aparece quando alguém compartilha o link.
+- `scripts/build-og.js`: gera `assets/img/og.jpg`, a imagem que aparece quando alguém compartilha o link.
 - `demo-ilha/`: a **Ilha de verdade** (os arquivos `island.*`, `players.js` e `icons.js` são cópias de `../ilha/renderer`).
   O `mock.js` troca o Windows por dados de exemplo (Spotify, Discord, Claude, arquivos, QR) e não toca som nenhum.
   Quando sair versão nova da Ilha, rode `node scripts/sync-ilha.js` para copiar de novo (ele pega sempre a última versão lançada, pela tag do git).

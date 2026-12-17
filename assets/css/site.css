@@ -796,3 +796,17 @@ kbd { display: inline-block; font: 600 0.82em/1 var(--font); padding: 4px 7px; b
 .lv-hat { position: absolute; left: 7px; top: -14px; width: 32px; height: 26px; transform: rotate(-18deg); z-index: 2; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
 /* Só o Suporte (sem a parte de apoio): um cartão, centralizado */
 .help-grid.solo { grid-template-columns: minmax(0, 640px); justify-content: center; }
+
+/* ---------- Quem fez e links do dono ---------- */
+.made { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.made-item { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow-card); font-size: 13px; color: var(--ink-soft); }
+.made-item i[data-icon] { width: 15px; height: 15px; color: var(--mid); }
+.made-item b { font-weight: 600; color: var(--ink); }
+.social { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.foot-brand .social { justify-content: flex-start; margin-top: 0; }
+.soc { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 11px; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow-card); font-size: 14px; font-weight: 500; transition: transform 0.25s var(--spring), background 0.15s, color 0.15s; }
+.soc i[data-icon] { width: 18px; height: 18px; }
+.soc:hover { transform: translateY(-2px); }
+.soc-discord:hover { background: #5865f2; color: #fff; }
+.soc-github:hover { background: var(--ink); color: #fafafa; }
+.foot-made { flex-basis: 100%; font-size: 12.5px; color: var(--mid); }

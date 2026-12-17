@@ -35,7 +35,7 @@
   window.siteLocale = function () { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].id === lang) return LANGS[i].locale; return 'pt-BR'; };
 
   // ---------- Página ----------
-  var SKIP = 'script,style,svg,iframe,noscript,[data-i18n-skip],#storeGrid,#storeCats,[data-dl-label],[data-dl-meta],.ver,[data-stars],#pixCode,#payLinks,#supEmailTxt,#supPageTxt,#lvQuery,#launchTitle,#launchText,#launchDate,#launchEyebrow,#storeCount,#ilToast';
+  var SKIP = 'script,style,svg,iframe,noscript,[data-i18n-skip],#storeGrid,#storeCats,[data-dl-label],[data-dl-meta],.ver,[data-stars],#pixCode,#payLinks,#supEmailTxt,#supPageTxt,#lvQuery,#launchTitle,#launchText,#launchDate,#launchEyebrow,#storeCount,#ilToast,#footMade';
   var ATTRS = ['aria-label', 'title', 'placeholder', 'alt'];
   var origText = new WeakMap(), origHtml = new WeakMap(), origAttr = new WeakMap();
   var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };

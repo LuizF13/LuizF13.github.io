@@ -1,4 +1,4 @@
-// Gera assets/img/og.png (1200x630): a imagem que aparece quando alguém compartilha o link do site.
+// Gera assets/img/og.jpg (1200x630): a imagem que aparece quando alguém compartilha o link do site.
 // Rode com: node scripts/build-og.js   (usa o "sharp"; pega o do Leve se não tiver aqui)
 const path = require('path');
 let sharp;
@@ -12,7 +12,8 @@ const text = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   <g font-family="Segoe UI Variable Display, Segoe UI, Arial, sans-serif" fill="#fafafa">
     <text x="80" y="300" font-size="92" font-weight="700" letter-spacing="-3">Leve e Ilha</text>
     <text x="82" y="370" font-size="34" font-weight="400" fill-opacity="0.82">Seu Windows, do seu jeito.</text>
-    <text x="82" y="430" font-size="26" font-weight="400" fill-opacity="0.62">Ilha dinâmica · loja de apps · grátis e de código aberto</text>
+    <text x="82" y="430" font-size="26" font-weight="400" fill-opacity="0.62">Ilha dinâmica · loja de apps · grátis</text>
+    <g font-size="23" font-weight="600"><rect x="80" y="470" width="600" height="52" rx="26" fill="#0a0a0a" fill-opacity="0.55"/><text x="104" y="504">Ideia: LuizF13 · Feito com IA (Claude) · Código aberto</text></g>
   </g>
   <rect x="680" y="70" width="440" height="96" rx="48" fill="#0a0a0a"/>
   <rect x="704" y="94" width="48" height="48" rx="12" fill="#f97316"/>
@@ -27,7 +28,7 @@ const text = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   const ilha = await sharp(img('ilha.png')).resize(96, 96).toBuffer();
   await sharp(bg)
     .composite([{ input: Buffer.from(text) }, { input: leve, left: 80, top: 100 }, { input: ilha, left: 190, top: 100 }])
-    .png({ compressionLevel: 9 })
-    .toFile(img('og.png'));
-  console.log('ok', img('og.png'));
+    .flatten({ background: '#1e1b4b' }).jpeg({ quality: 86, mozjpeg: true })
+    .toFile(img('og.jpg'));
+  console.log('ok', img('og.jpg'));
 })();

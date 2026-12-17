@@ -22,3 +22,14 @@ window.APPS = {
   leve: { repo: 'LuizF13/leve', nome: 'Leve', artigo: 'o' },
   ilha: { repo: 'LuizF13/ilha', nome: 'Ilha', artigo: 'a' }
 };
+
+// ============================================================================
+//  QUEM FEZ e LINKS do dono do site (aparecem no topo e no rodapé)
+//  Para acrescentar um link, copie uma linha e troque tipo, nome e url.
+//  Tipos com ícone próprio: discord, github. Qualquer outro tipo usa um ícone de link.
+// ============================================================================
+window.DONO = 'LuizF13';            // nome que aparece em "Ideia e direção"
+window.LINKS = [
+  { tipo: 'discord', nome: 'Discord', url: 'https://discord.com/users/654071717492162570' },
+  { tipo: 'github', nome: 'GitHub', url: 'https://github.com/LuizF13' }
+];
