@@ -43,10 +43,18 @@
     var any = false;
     var pix = data.pix || {};
     var pixBox = document.getElementById('pixBox');
-    if (pix.chave) {
+    // "qr": { "url": "https://livepix.gg/..." } mostra o QR Code de uma página de apoio (LivePix etc.) no lugar da chave.
+    var qrUrl = data.qr && /^https:\/\//.test(data.qr.url || '') ? data.qr.url : '';
+    if (pix.chave || qrUrl) {
       any = true;
-      var code = pixPayload(pix.chave, pix.nome, pix.cidade);
+      var code = qrUrl || pixPayload(pix.chave, pix.nome, pix.cidade);
       document.getElementById('pixCode').value = code;
+      document.getElementById('pixBankTxt').classList.toggle('hidden', !!qrUrl);
+      document.getElementById('pixCodeRow').classList.toggle('hidden', !!qrUrl);
+      document.getElementById('pixQrTxt').classList.toggle('hidden', !qrUrl);
+      var lk = document.getElementById('pixLink');
+      lk.classList.toggle('hidden', !qrUrl);
+      if (qrUrl) { lk.href = qrUrl; lk.textContent = qrUrl.replace(/^https:\/\//, ''); }
       pixBox.classList.remove('hidden');
       loadQrLib().then(function () {
         window.QRCode.toString(code, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' }, function (err, svg) {

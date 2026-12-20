@@ -539,8 +539,10 @@
             <div class="pix-qr" id="pixQr" aria-label="QR code do Pix"></div>
             <div class="pix-info">
               <strong><i data-icon="qr"></i>Pix</strong>
-              <span>Abra o app do seu banco, escolha <b>Pix → Ler QR code</b> ou use o <b>Pix copia e cola</b>.</span>
-              <div class="pix-code"><input id="pixCode" readonly aria-label="Pix copia e cola" /><button class="btn primary sm" id="pixCopy" type="button"><i data-icon="doc"></i><span>Copiar</span></button></div>
+              <span id="pixBankTxt">Abra o app do seu banco, escolha <b>Pix → Ler QR code</b> ou use o <b>Pix copia e cola</b>.</span>
+              <span class="hidden" id="pixQrTxt">Aponte a câmera do celular para o QR Code e mande seu apoio pelo Pix. Você escolhe o valor.</span>
+              <a class="pix-link hidden" id="pixLink" target="_blank" rel="noopener"></a>
+              <div class="pix-code" id="pixCodeRow"><input id="pixCode" readonly aria-label="Pix copia e cola" /><button class="btn primary sm" id="pixCopy" type="button"><i data-icon="doc"></i><span>Copiar</span></button></div>
             </div>
           </div>
           <div class="pay-links" id="payLinks"></div>

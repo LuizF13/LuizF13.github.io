@@ -741,6 +741,7 @@ kbd { display: inline-block; font: 600 0.82em/1 var(--font); padding: 4px 7px; b
 .pix-info > span { font-size: 13px; color: var(--mid); line-height: 1.45; }
 .pix-info b { color: var(--ink); font-weight: 600; }
 .pix-code { display: flex; gap: 8px; }
+.pix-link { font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 .pix-code input { flex: 1; min-width: 0; height: 34px; border: 0; border-radius: 10px; padding: 0 10px; background: var(--paper); box-shadow: 0 0 0 1px var(--hair); font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink-soft); }
 .pay-links, .sup-links { display: flex; flex-direction: column; gap: 8px; }
 .pay-links:empty { display: none; }
