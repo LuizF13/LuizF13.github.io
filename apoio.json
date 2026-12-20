@@ -1,5 +1,7 @@
 {
   "pix": { "chave": "", "nome": "", "cidade": "" },
-  "links": [],
+  "links": [
+    { "titulo": "Apoiar pelo Pix ☕", "descricao": "Pelo LivePix: escolha o valor e pague com o QR Code", "url": "https://livepix.gg/luizf" }
+  ],
   "suporte": { "email": "", "pagina": "" }
 }
